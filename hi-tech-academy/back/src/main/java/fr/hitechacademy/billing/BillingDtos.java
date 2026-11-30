@@ -39,6 +39,8 @@ public final class BillingDtos {
             LocalDate serviceStartDate,
             LocalDate serviceEndDate,
             String notes,
+            /** Formation cofinancée FSE (emblème UE sur le PDF) ; absent = false. */
+            boolean fse,
             @NotEmpty List<@Valid LinePayload> lines) {
     }
 
@@ -78,6 +80,7 @@ public final class BillingDtos {
             BigDecimal totalVat,
             BigDecimal totalTtc,
             String notes,
+            boolean fse,
             UUID registrationId,
             String sourceQuoteNumber,
             Instant createdAt,
@@ -110,6 +113,7 @@ public final class BillingDtos {
                     d.getTotalVat(),
                     d.getTotalTtc(),
                     d.getNotes(),
+                    d.isFse(),
                     d.getRegistrationId(),
                     d.getSourceQuoteNumber(),
                     d.getCreatedAt(),

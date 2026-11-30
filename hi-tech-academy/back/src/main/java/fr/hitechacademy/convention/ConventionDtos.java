@@ -39,6 +39,8 @@ public final class ConventionDtos {
             String opcoName,
             LocalDate opcoDeadline,
             OpcoPartialMode opcoPartialMode,
+            /** Formation cofinancée FSE (emblème UE sur le PDF) ; absent = false. */
+            boolean fse,
             UUID registrationId) {}
 
     /** Champ de signature positionné par le générateur PDF du front (points 72 dpi). */
@@ -65,6 +67,7 @@ public final class ConventionDtos {
             BigDecimal priceHt, BigDecimal priceTtc,
             BigDecimal satisfactionRate, BigDecimal recommendationRate, String indicatorsBasis,
             boolean opcoFunded, String opcoName, LocalDate opcoDeadline, OpcoPartialMode opcoPartialMode,
+            boolean fse,
             String yousignStatus, Instant sentAt, Instant signedAt, boolean hasSignedPdf,
             UUID registrationId, Instant createdAt) {
 
@@ -80,6 +83,7 @@ public final class ConventionDtos {
                     c.getPriceHt(), c.getPriceTtc(),
                     c.getSatisfactionRate(), c.getRecommendationRate(), c.getIndicatorsBasis(),
                     c.isOpcoFunded(), c.getOpcoName(), c.getOpcoDeadline(), c.getOpcoPartialMode(),
+                    c.isFse(),
                     c.getYousignStatus(), c.getSentAt(), c.getSignedAt(), c.getSignedPdf() != null,
                     c.getRegistrationId(), c.getCreatedAt());
         }

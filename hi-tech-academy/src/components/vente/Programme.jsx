@@ -12,7 +12,7 @@ import { Bande, SectionTitle, ZonePhoto, RADIUS } from './atomes';
  * `modules` : [{ titre, items }]. `captures` : preuves « voici ce que vous
  * recevez », rendues sous le programme quand elles existent.
  */
-export default function Programme({ modules, captures, pdf, promesseFinale, titre, couleur }) {
+export default function Programme({ modules, captures, pdf, pdfFse, promesseFinale, titre, couleur }) {
   const [active, setActive] = useState(0);
   const total = modules.length;
   const etape = modules[Math.max(0, active)] ?? modules[0];
@@ -134,12 +134,31 @@ export default function Programme({ modules, captures, pdf, promesseFinale, titr
       </ol>
 
       {/* Le programme officiel en bouton plein, centré sous les étapes :
-          même pilule bleue que les autres actions de la page. */}
+          même pilule bleue que les autres actions de la page. Quand une
+          version FSE existe (emblème UE sur le document), elle s'ajoute en
+          pilule secondaire bordée, avec une courte mention sous les boutons. */}
       {pdf && (
-        <div className="flex justify-center mt-10 sm:mt-12">
-          <PrimaryButton href={pdf} target="_blank" rel="noopener noreferrer" size="lg" style={{ background: accent }}>
-            Télécharger le programme officiel (PDF)
-          </PrimaryButton>
+        <div className="flex flex-col items-center gap-4 mt-10 sm:mt-12">
+          <div className="flex flex-wrap justify-center items-center gap-4">
+            <PrimaryButton href={pdf} target="_blank" rel="noopener noreferrer" size="lg" style={{ background: accent }}>
+              Télécharger le programme officiel (PDF)
+            </PrimaryButton>
+            {pdfFse && (
+              <a
+                href={pdfFse}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center h-14 px-7 rounded-full text-cta bg-white"
+                style={{ color: '#002d74', border: '1px solid #002d74', ...headingFont }}>
+                Télécharger le programme (version FSE)
+              </a>
+            )}
+          </div>
+          {pdfFse && (
+            <p className="text-body-sm text-center" style={{ color: BODY_MUTED, ...bodyFont }}>
+              Cette formation peut bénéficier d'un cofinancement du Fonds social européen (FSE+).
+            </p>
+          )}
         </div>
       )}
 

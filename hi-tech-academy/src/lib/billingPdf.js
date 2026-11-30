@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf';
+import { EU_EMBLEM_PNG, EU_EMBLEM_RATIO } from '@/lib/euEmblem';
 
 // Devis et factures avec l'ensemble des mentions légales françaises :
 // identification complète du vendeur (forme juridique, capital, RCS, SIRET,
@@ -24,6 +25,12 @@ const ORG = {
 const MARGIN = 18;
 const NAVY = '#001a4a';
 const BLUE = '#002d74';
+
+// Emblème « Cofinancé par l'Union européenne » (formations cofinancées FSE,
+// choix fait à la création du document) : largeur en mm, posé en bas de la
+// première page.
+const EU_EMBLEM_WIDTH = 45;
+const EU_EMBLEM_HEIGHT = EU_EMBLEM_WIDTH * EU_EMBLEM_RATIO;
 const TEAL = '#005064';
 const GREY = '#6b7a9b';
 const INK = '#1a1a2e';
@@ -47,16 +54,22 @@ function lineTotalHt(line) {
 
 /** Assembleur commun aux devis et factures. */
 class BillingWriter {
-  constructor() {
+  constructor({ euEmblem = false } = {}) {
     this.doc = new jsPDF({ unit: 'mm', format: 'a4' });
     this.pageWidth = this.doc.internal.pageSize.getWidth();
     this.pageHeight = this.doc.internal.pageSize.getHeight();
     this.contentWidth = this.pageWidth - MARGIN * 2;
     this.y = 0;
+    this.euEmblem = euEmblem;
   }
 
   ensure(h) {
-    if (this.y + h > this.pageHeight - 30) {
+    // L'emblème UE réserve son encombrement en bas de la première page pour
+    // que le contenu ne le chevauche jamais.
+    const reserved = this.euEmblem && this.doc.getNumberOfPages() === 1
+      ? EU_EMBLEM_HEIGHT + 4
+      : 0;
+    if (this.y + h > this.pageHeight - 30 - reserved) {
       this.doc.addPage();
       this.y = 24;
     }
@@ -256,13 +269,26 @@ class BillingWriter {
       this.doc.setFont('helvetica', 'bold').setFontSize(8);
       this.doc.text(`${i}/${pages}`, this.pageWidth - MARGIN, footerY + 6.8, { align: 'right' });
     }
+    if (this.euEmblem) {
+      // Emblème UE en bas de la première page, juste au-dessus du filet du
+      // pied de page (espace réservé par ensure()).
+      this.doc.setPage(1);
+      const footerLineY = this.pageHeight - 22;
+      this.doc.addImage(
+        EU_EMBLEM_PNG, 'PNG',
+        MARGIN, footerLineY - EU_EMBLEM_HEIGHT - 2,
+        EU_EMBLEM_WIDTH, EU_EMBLEM_HEIGHT,
+      );
+    }
     return this.doc;
   }
 }
 
 /** Construit le PDF d'un devis ou d'une facture (données de l'API admin). */
 function buildBillingPdf(d) {
-  const w = new BillingWriter();
+  // Formation cofinancée FSE : choix explicite fait à la création du document
+  // (champ persisté côté back), emblème UE en pied de première page.
+  const w = new BillingWriter({ euEmblem: !!d.fse });
   const isInvoice = d.type === 'INVOICE';
   w.header(isInvoice ? 'FACTURE' : 'DEVIS', d);
   w.clientBlock(d);

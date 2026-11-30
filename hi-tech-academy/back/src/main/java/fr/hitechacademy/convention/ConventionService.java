@@ -94,6 +94,7 @@ public class ConventionService {
         c.setOpcoName(body.opcoFunded() ? body.opcoName() : null);
         c.setOpcoDeadline(body.opcoFunded() ? body.opcoDeadline() : null);
         c.setOpcoPartialMode(body.opcoFunded() ? body.opcoPartialMode() : null);
+        c.setFse(body.fse());
         c.setRegistrationId(body.registrationId());
         // Indicateurs globaux de l'organisme figés à la création : le document
         // émis reste identique quand la configuration évolue ensuite.

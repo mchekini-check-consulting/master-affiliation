@@ -169,6 +169,7 @@ export default function FormationVente() {
           modules={modules}
           captures={preuves.captures}
           pdf={formation.pdf}
+          pdfFse={formation.pdfFse}
           promesseFinale={page.promesseFinale}
           titre={vente.programmeTitre}
           couleur={vente.couleur}

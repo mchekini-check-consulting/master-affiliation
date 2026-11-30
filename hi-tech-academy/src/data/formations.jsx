@@ -681,14 +681,17 @@ export const formations = [
     tag: 'Intelligence Artificielle',
     title: 'IA for Tech',
     description:
-      "Concevez, construisez et déployez des applications IA de niveau production : fondamentaux LLM côté ingénierie, intégration d'APIs et SDKs, RAG du premier pipeline au RAG agentique, agents et MCP (consommer et construire), evals, supervision et monitoring des agents, sécurité et conformité (RGPD, AI Act), travail en équipe augmentée (Claude Code, spec-driven development, CI/CD). 100 heures en environnements pré-configurés, avec un projet final déployé et évalué (RAG + MCP + evals).",
+      "Concevez, construisez et déployez des applications IA de niveau production : fondamentaux LLM côté ingénierie, intégration d'APIs et SDKs, RAG du premier pipeline au RAG agentique, agents et MCP (consommer et construire), evals, supervision et monitoring des agents, sécurité et conformité (RGPD, AI Act), travail en équipe augmentée (Claude Code, spec-driven development, CI/CD). 45 heures en environnements pré-configurés, avec un projet final déployé et évalué (RAG + MCP + evals).",
     image: '/images/ia-for-tech.webp',
     version: 'Programme V1.1',
     pdf: '/documents/Programme_IA_For_Tech_V1.1.pdf',
+    // Variante du programme avec l'emblème « Cofinancé par l'Union
+    // européenne » : proposée en second téléchargement sur la fiche.
+    pdfFse: '/documents/Programme_IA_For_Tech_FSE_V1.1.pdf',
     keyFacts: [
-      { icon: Clock, label: 'Durée', value: '100 h, séances à distance (planning défini à l’inscription)' },
+      { icon: Clock, label: 'Durée', value: '45 h, séances à distance (planning défini à l’inscription)' },
       { icon: Monitor, label: 'Modalité', value: '100 % à distance (classe virtuelle Google Meet)' },
-      { icon: Euro, label: 'Tarif', value: '6 500 € HT (7 800 € TTC) / stagiaire, forfait 100 h' },
+      { icon: Euro, label: 'Tarif', value: '4 800 € HT (5 760 € TTC) / stagiaire, forfait 45 h' },
       { icon: CalendarClock, label: "Délai d'accès", value: '1 jour minimum entre la demande et le début' },
       { icon: Users, label: 'Effectif', value: 'À partir de 1 participant' },
       { icon: Award, label: 'Sanction', value: 'Attestation de fin de formation' },
@@ -759,7 +762,7 @@ export const formations = [
           <ul className="list-disc pl-5 space-y-1">
             <li>Inscription par e-mail (<a href="mailto:contact@hi-techacademy.fr" className="underline">contact@hi-techacademy.fr</a>), téléphone (<a href="tel:+33751474135" className="underline">07 51 47 41 35</a>) ou via le formulaire de contact du site.</li>
             <li>Délai d'accès : 1 jour minimum entre la demande et le début de la formation (hors prise en charge financeur).</li>
-            <li>Ouverture de la session à partir de 1 participant ; le planning des séances (100 h) est défini avec les participants à l'inscription.</li>
+            <li>Ouverture de la session à partir de 1 participant ; le planning des séances (45 h) est défini avec les participants à l'inscription.</li>
             <li>
               Avant l'entrée en formation, chaque apprenant reçoit le{' '}
               <a href="/documents/qualiopi/Livret_accueil_V1.0.pdf" target="_blank" rel="noopener noreferrer" className="underline">
@@ -799,9 +802,8 @@ export const formations = [
         title: 'Indicateurs de résultats',
         content: (
           <p>
-            Hi-Tech Academy est nouvel entrant pour cette action de formation. Les indicateurs de résultats
-            (taux de satisfaction, atteinte des objectifs, assiduité) sont mis en place dès la première session
-            et publiés sur cette page.
+            Indicateurs globaux de l'organisme Check Consulting, toutes formations confondues : taux de
+            satisfaction 95 %, taux de recommandation 100 %. Indicateurs publiés et mis à jour sur cette page.
           </p>
         ),
       },

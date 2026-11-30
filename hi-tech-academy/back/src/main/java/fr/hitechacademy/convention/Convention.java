@@ -13,6 +13,7 @@ import jakarta.persistence.CollectionTable;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -107,6 +108,14 @@ public class Convention {
     @Enumerated(EnumType.STRING)
     private OpcoPartialMode opcoPartialMode;
 
+    // Formation cofinancée par le FSE : choisi à la création, le front pose
+    // alors l'emblème UE sur le PDF.
+    // Défaut SQL indispensable : ddl-auto=update ajoute la colonne NOT NULL
+    // sur une table qui contient déjà des conventions en production.
+    @Column(nullable = false)
+    @ColumnDefault("false")
+    private boolean fse;
+
     // Suivi Yousign
     private String yousignRequestId;
     private String yousignStatus;
@@ -176,6 +185,8 @@ public class Convention {
     public void setOpcoDeadline(LocalDate opcoDeadline) { this.opcoDeadline = opcoDeadline; }
     public OpcoPartialMode getOpcoPartialMode() { return opcoPartialMode; }
     public void setOpcoPartialMode(OpcoPartialMode opcoPartialMode) { this.opcoPartialMode = opcoPartialMode; }
+    public boolean isFse() { return fse; }
+    public void setFse(boolean fse) { this.fse = fse; }
     public String getYousignRequestId() { return yousignRequestId; }
     public void setYousignRequestId(String yousignRequestId) { this.yousignRequestId = yousignRequestId; }
     public String getYousignStatus() { return yousignStatus; }

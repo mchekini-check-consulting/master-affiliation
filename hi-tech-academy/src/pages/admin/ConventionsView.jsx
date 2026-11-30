@@ -165,6 +165,9 @@ function CreateForm({ auth, registrations, indicators, onClose, onCreated }) {
   const [opcoName, setOpcoName] = useState('');
   const [opcoDeadline, setOpcoDeadline] = useState('');
   const [opcoPartialMode, setOpcoPartialMode] = useState('');
+  // Cofinancement FSE : choisi explicitement à la création, persisté côté
+  // back — c'est lui qui déclenche l'emblème UE sur le PDF.
+  const [fse, setFse] = useState(false);
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [previewUrl, setPreviewUrl] = useState(null);
@@ -230,6 +233,7 @@ function CreateForm({ auth, registrations, indicators, onClose, onCreated }) {
     opco_name: opcoName || null,
     opco_deadline: opcoDeadline || sessionStartDate || new Date().toISOString().slice(0, 10),
     opco_partial_mode: opcoPartialMode || null,
+    fse,
     // Aperçu avec la configuration courante ; le back fige ces valeurs à la création
     satisfaction_rate: indicators?.satisfaction_rate ?? null,
     recommendation_rate: indicators?.recommendation_rate ?? null,
@@ -267,6 +271,7 @@ function CreateForm({ auth, registrations, indicators, onClose, onCreated }) {
         opco_name: opcoFunded ? opcoName : null,
         opco_deadline: opcoFunded ? opcoDeadline : null,
         opco_partial_mode: opcoFunded ? opcoPartialMode : null,
+        fse,
         registration_id: registrationId || null,
       });
       onCreated(created);
@@ -438,6 +443,11 @@ function CreateForm({ auth, registrations, indicators, onClose, onCreated }) {
             </>
           )}
         </div>
+
+        <label className="flex items-start gap-2 text-sm" style={{ color: '#001a4a', ...bodyFont }}>
+          <input type="checkbox" className="mt-0.5" checked={fse} onChange={(e) => setFse(e.target.checked)} />
+          Formation cofinancée FSE (ajoute l'emblème UE sur le document)
+        </label>
 
         {error && (
           <p className="text-xs rounded-xl px-4 py-3" style={{ background: '#fdecec', color: '#a12626', ...bodyFont }}>{error}</p>

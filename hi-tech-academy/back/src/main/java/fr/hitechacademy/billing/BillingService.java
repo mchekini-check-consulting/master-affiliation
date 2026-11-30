@@ -68,6 +68,7 @@ public class BillingService {
         d.setServiceStartDate(body.serviceStartDate());
         d.setServiceEndDate(body.serviceEndDate());
         d.setNotes(trimToNull(body.notes()));
+        d.setFse(body.fse());
         applyLines(d, body.lines());
         stamp(d, LocalDate.now());
         return repository.save(d);
@@ -100,6 +101,7 @@ public class BillingService {
         invoice.setServiceStartDate(quote.getServiceStartDate());
         invoice.setServiceEndDate(quote.getServiceEndDate());
         invoice.setNotes(quote.getNotes());
+        invoice.setFse(quote.isFse());
         invoice.setSourceQuoteNumber(quote.getNumber());
         for (BillingLine l : quote.getLines()) {
             BillingLine copy = new BillingLine();

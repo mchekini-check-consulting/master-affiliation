@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { getConventionData } from '@/data/conventionData';
+import { EU_EMBLEM_PNG, EU_EMBLEM_RATIO } from '@/lib/euEmblem';
 
 // Convention de formation professionnelle (art. L. 6353-1 et L. 6353-2 du Code
 // du travail), fidèle au modèle historique de l'organisme mais sans cadre de
@@ -38,6 +39,12 @@ const BORDER = '#d5deee';
 // PDF, origine en haut à gauche) : 1 mm = 72 / 25,4 pt.
 const MM_TO_PT = 72 / 25.4;
 
+// Emblème « Cofinancé par l'Union européenne » (formations cofinancées FSE,
+// choix fait à la création de la convention) : largeur en mm, posé en bas de
+// la première page.
+const EU_EMBLEM_WIDTH = 45;
+const EU_EMBLEM_HEIGHT = EU_EMBLEM_WIDTH * EU_EMBLEM_RATIO;
+
 function formatDateFr(iso) {
   return new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
@@ -51,7 +58,7 @@ function money(n) {
 
 /** Assembleur de la convention : articles numérotés dynamiquement. */
 class ConventionWriter {
-  constructor() {
+  constructor({ euEmblem = false } = {}) {
     this.doc = new jsPDF({ unit: 'mm', format: 'a4' });
     this.pageWidth = this.doc.internal.pageSize.getWidth();
     this.pageHeight = this.doc.internal.pageSize.getHeight();
@@ -59,10 +66,16 @@ class ConventionWriter {
     this.y = 0;
     this.articleIndex = 0;
     this.signatureFields = [];
+    this.euEmblem = euEmblem;
   }
 
   ensure(h) {
-    if (this.y + h > this.pageHeight - 30) {
+    // L'emblème UE réserve son encombrement en bas de la première page pour
+    // que le contenu ne le chevauche jamais.
+    const reserved = this.euEmblem && this.doc.getNumberOfPages() === 1
+      ? EU_EMBLEM_HEIGHT + 4
+      : 0;
+    if (this.y + h > this.pageHeight - 30 - reserved) {
       this.doc.addPage();
       this.y = 24;
     }
@@ -207,6 +220,17 @@ class ConventionWriter {
       this.doc.setFont('helvetica', 'bold').setFontSize(8);
       this.doc.text(`${i}/${pages}`, this.pageWidth - MARGIN, footerY, { align: 'right' });
     }
+    if (this.euEmblem) {
+      // Emblème UE en bas de la première page, juste au-dessus du filet du
+      // pied de page (espace réservé par ensure()).
+      this.doc.setPage(1);
+      const footerLineY = this.pageHeight - 22;
+      this.doc.addImage(
+        EU_EMBLEM_PNG, 'PNG',
+        MARGIN, footerLineY - EU_EMBLEM_HEIGHT - 2,
+        EU_EMBLEM_WIDTH, EU_EMBLEM_HEIGHT,
+      );
+    }
     return this.doc;
   }
 }
@@ -225,13 +249,16 @@ function clientIdentityText(c) {
  * Construit la convention. `c` est l'enregistrement de l'API admin (snake_case) :
  * number, issue_date, formation_id, formation_title, client_*, participants
  * (tableau de noms), session_start_date, session_end_date, schedule_text,
- * price_ht, price_ttc, opco_funded, opco_name, opco_deadline, opco_partial_mode.
+ * price_ht, price_ttc, opco_funded, opco_name, opco_deadline, opco_partial_mode,
+ * fse (cofinancement FSE : emblème UE).
  */
 function buildConvention(c) {
   const data = getConventionData(c.formation_id);
   if (!data) throw new Error(`Pas de contenu de convention pour la formation « ${c.formation_id} »`);
 
-  const w = new ConventionWriter();
+  // Formation cofinancée FSE : choix explicite fait à la création de la
+  // convention (champ persisté côté back), emblème UE sur la convention.
+  const w = new ConventionWriter({ euEmblem: !!c.fse });
   w.header(c);
 
   // --- Parties -----------------------------------------------------------

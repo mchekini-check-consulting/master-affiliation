@@ -88,6 +88,7 @@ const SECTIONS = [
     title: 'Formation IA for Tech',
     documents: [
       { title: 'Programme de formation', file: `${BASE}/Programme_IA_For_Tech_V1.1.pdf`, icon: GraduationCap },
+      { title: 'Programme de formation (version FSE)', file: `${BASE}/Programme_IA_For_Tech_FSE_V1.1.pdf`, icon: GraduationCap },
       { title: 'Déroulé pédagogique', file: `${BASE}/Deroule_pedagogique_IA_For_Tech_V1.1.pdf`, icon: LayoutList },
       { title: 'Support de cours', file: `${BASE}/Support_de_cours_IA_For_Tech_V1.1.pdf`, icon: FileText },
       { title: 'Test de positionnement', file: `${BASE}/Test_positionnement_IA_For_Tech.pdf`, icon: SearchCheck },

@@ -13,6 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -100,6 +101,14 @@ public class BillingDocument {
     /** Pour une facture issue d'un devis : numéro du devis d'origine. */
     private String sourceQuoteNumber;
 
+    // Formation cofinancée par le FSE : choisi à la création, le front pose
+    // alors l'emblème UE sur le PDF.
+    // Défaut SQL indispensable : ddl-auto=update ajoute la colonne NOT NULL
+    // sur une table qui contient déjà des documents en production.
+    @Column(nullable = false)
+    @ColumnDefault("false")
+    private boolean fse;
+
     @Column(nullable = false)
     private Instant createdAt = Instant.now();
 
@@ -180,6 +189,9 @@ public class BillingDocument {
 
     public String getSourceQuoteNumber() { return sourceQuoteNumber; }
     public void setSourceQuoteNumber(String sourceQuoteNumber) { this.sourceQuoteNumber = sourceQuoteNumber; }
+
+    public boolean isFse() { return fse; }
+    public void setFse(boolean fse) { this.fse = fse; }
 
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }

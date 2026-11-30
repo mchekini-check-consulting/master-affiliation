@@ -58,6 +58,9 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
   const [serviceStartDate, setServiceStartDate] = useState('');
   const [serviceEndDate, setServiceEndDate] = useState('');
   const [notes, setNotes] = useState('');
+  // Cofinancement FSE : choisi explicitement à la création, persisté côté
+  // back — c'est lui qui déclenche l'emblème UE sur le PDF.
+  const [fse, setFse] = useState(false);
   const [lines, setLines] = useState([emptyLine()]);
   const [registrationId, setRegistrationId] = useState('');
   const [error, setError] = useState(null);
@@ -89,6 +92,7 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
       client_siret: clientSiret || null,
       client_vat_number: clientVatNumber || null,
       notes: notes || null,
+      fse,
       lines: lines.map((l) => ({
         description: l.description || '—',
         quantity: Number(l.quantity) || 0,
@@ -159,6 +163,7 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
         service_start_date: serviceStartDate || null,
         service_end_date: serviceEndDate || serviceStartDate || null,
         notes: notes || null,
+        fse,
         lines: lines.map((l) => ({
           description: l.description,
           quantity: Number(l.quantity),
@@ -330,6 +335,11 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
             <span className={labelClass} style={labelStyle}>Remarques (reprises sur le PDF)</span>
             <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)}
               className={inputClass} style={inputStyle} />
+          </label>
+
+          <label className="flex items-start gap-2 text-sm" style={{ color: '#001a4a', ...bodyFont }}>
+            <input type="checkbox" className="mt-0.5" checked={fse} onChange={(e) => setFse(e.target.checked)} />
+            Formation cofinancée FSE (ajoute l'emblème UE sur le document)
           </label>
 
           <p

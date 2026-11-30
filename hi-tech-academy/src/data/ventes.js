@@ -455,7 +455,7 @@ export const ventes = {
   'ia-for-tech': {
     accroche: "RAG, agents, MCP, evals : les compétences que les recruteurs s'arrachent.",
     promesse:
-      "Vous savez coder, et les tutoriels IA vous laissent au stade du prototype. En 100 heures, vous concevez, sécurisez et déployez une application agentique complète (RAG, MCP, evals, guardrails) au niveau d'exigence de la production. Elle rejoint votre portfolio ; les compétences, votre CV.",
+      "Vous savez coder, et les tutoriels IA vous laissent au stade du prototype. En 45 heures, vous concevez, sécurisez et déployez une application agentique complète (RAG, MCP, evals, guardrails) au niveau d'exigence de la production. Elle rejoint votre portfolio ; les compétences, votre CV.",
     clusters: [
       {
         titre: 'Les fondamentaux qui font la différence en entretien',
