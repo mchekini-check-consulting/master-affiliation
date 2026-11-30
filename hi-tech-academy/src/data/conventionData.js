@@ -59,6 +59,50 @@ export const CONVENTION_DATA = {
       'Évaluation à froid via questionnaire de satisfaction post-formation',
     ],
   },
+  'ia-for-tech': {
+    categorieAction:
+      "En l'espèce, l'action de formation prévue par la présente convention s'inscrit selon l'article " +
+      "L.6313-1 du Code du travail dans le champ de l'acquisition, de l'entretien ou du perfectionnement des compétences.",
+    objectifs: [
+      "Maîtriser les fondamentaux LLM côté ingénierie : architecture, tokens, embeddings, fenêtres de contexte, paramètres d'inférence, modèles open-source et déploiement local, context engineering.",
+      "Intégrer les LLM proprement en production : APIs (Anthropic, OpenAI, Gemini), gestion d'erreurs, retries, rate limits et coûts, tool use, multimodal, sorties structurées validées.",
+      'Concevoir des pipelines RAG du premier prototype au RAG agentique, et arbitrer RAG vs fine-tuning vs long contexte.',
+      'Construire des agents et systèmes multi-agents de production : LangGraph, Agent SDKs, MCP (consommer et publier un serveur), sandboxing.',
+      "Superviser et monitorer les agents IA en production : evals, observabilité (traces, métriques, coûts), sécurité LLM et guardrails, conformité réglementaire (RGPD, AI Act).",
+      "Travailler en équipe augmentée et accompagner l'adoption des pratiques IA par les équipes de développement : Claude Code, spec-driven development, CI/CD, revues assistées.",
+    ],
+    contenu:
+      "Formation d'ingénierie IA pour développeurs : fondamentaux LLM, intégration des APIs en production, " +
+      'pipelines RAG, agents et systèmes multi-agents (LangGraph, MCP), supervision et sécurité en production, ' +
+      "travail en équipe augmentée. Projet final construit tout au long de la formation : une application " +
+      'agentique complète (RAG + MCP + evals), déployée et évaluée.',
+    nature: 'Action réalisée en distanciel (classe virtuelle synchrone Google Meet)',
+    dureeLabel: '45 heures, réparties en séances à distance',
+    prerequis: [
+      "Pratique courante d'un langage de programmation (Python, JavaScript/TypeScript, Java…).",
+      'Notions de base des APIs et de Git.',
+    ],
+    publicVise:
+      'Développeurs, ingénieurs logiciel, data engineers et architectes souhaitant intégrer les LLM, le RAG ' +
+      'et les agents IA dans des applications de production.',
+    moyensPedagogiques: [
+      'Environnements de développement pré-configurés : chaque participant code sur son poste, TP à chaque notion.',
+      'Projet final construit tout au long de la formation : une application agentique complète (RAG + MCP + evals), déployée et évaluée.',
+      "Classe virtuelle synchrone Google Meet (caméra, partage d'écran, suivi de connexion).",
+      "Support de cours avec extraits de code, dépôts d'exemples, énoncés et corrigés des TP.",
+    ],
+    suiviExecution: [
+      "Feuille d'émargement signée par demi-journée",
+      'Rapport de connexion Google Meet pour suivi de présence',
+      'Questionnaire de satisfaction à chaud en fin de formation',
+      "Attestation de fin de formation (objectifs, nature, durée, résultats de l'évaluation)",
+    ],
+    appreciationResultats: [
+      "Positionnement initial via test de positionnement et questionnaire d'analyse du besoin",
+      'Évaluation finale des acquis par QCM et projet final évalué en fin de formation',
+      'Évaluation à froid via questionnaire de satisfaction post-formation',
+    ],
+  },
 };
 
 /** Contenu de convention d'une formation, ou null si non couvert. */
