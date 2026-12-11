@@ -22,7 +22,7 @@ import {
 import { convocationFileName, convocationPdfBase64 } from '@/lib/convocationPdf';
 import { formations } from '@/data/formations';
 import { SATISFACTION_KINDS } from '@/data/satisfactionData';
-import { sessionDocumentsFor } from '@/data/sessionDocuments';
+import { hasFseProgramme, sessionDocumentsFor } from '@/data/sessionDocuments';
 import { FinalEvaluationModal } from '@/pages/admin/RequestsView';
 import SatisfactionResponseModal from '@/pages/admin/SatisfactionResponseModal';
 import SurveyModal, { SurveySection } from '@/pages/admin/SurveyModal';
@@ -107,6 +107,8 @@ function DocumentsPanel({ auth, session, onError }) {
   const [learners, setLearners] = useState(null);
   const [dispatches, setDispatches] = useState(null);
   const [busy, setBusy] = useState(null);
+  // Version du programme jointe au lot : normale ou FSE (emblème UE)
+  const [fseProgramme, setFseProgramme] = useState(false);
 
   const load = useCallback(() => {
     Promise.all([adminSessionRecipients(auth, session.id), adminSessionDocumentDispatches(auth, session.id)])
@@ -190,7 +192,18 @@ function DocumentsPanel({ auth, session, onError }) {
 
   return (
     <div className="mt-5 space-y-5">
-      {sessionDocumentsFor(session.formation_id).map(({ group, docs }) => (
+      {hasFseProgramme(session.formation_id) && (
+        <div className="flex flex-wrap items-center gap-4 rounded-xl px-4 py-3" style={{ background: '#f7f9fd', border: '1px solid #e0e8f4' }}>
+          <p className="text-xs font-semibold" style={{ color: '#001a4a', ...headingFont }}>Version du programme envoyée :</p>
+          {[{ v: false, l: 'Normale' }, { v: true, l: 'FSE (emblème UE)' }].map(({ v, l }) => (
+            <label key={l} className="inline-flex items-center gap-1.5 text-xs" style={{ color: '#001a4a', ...bodyFont }}>
+              <input type="radio" name="fse-programme" checked={fseProgramme === v} onChange={() => setFseProgramme(v)} />
+              {l}
+            </label>
+          ))}
+        </div>
+      )}
+      {sessionDocumentsFor(session.formation_id, { fse: fseProgramme }).map(({ group, docs }) => (
         <div key={group} className="rounded-xl p-4" style={{ background: '#f7f9fd', border: '1px solid #e0e8f4' }}>
           <p className="text-xs uppercase tracking-wide font-semibold mb-3" style={{ color: '#6b7a9b', ...headingFont }}>
             Documents — {group}

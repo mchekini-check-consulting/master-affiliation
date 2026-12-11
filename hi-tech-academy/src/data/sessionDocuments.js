@@ -19,9 +19,15 @@ const SUPPORTS = {
   'management-processus-ia': `${Q}/Support_de_cours_Management_IA_V1.1.pdf`,
 };
 
+/** La formation dispose-t-elle d'une version FSE de son programme ? */
+export function hasFseProgramme(formationId) {
+  return Boolean(formations.find((f) => f.id === formationId)?.pdfFse);
+}
+
 /** Documents d'une session, dans l'ordre d'envoi, groupés par vague. */
-export function sessionDocumentsFor(formationId) {
-  const programme = formations.find((f) => f.id === formationId)?.pdf ?? null;
+export function sessionDocumentsFor(formationId, { fse = false } = {}) {
+  const f = formations.find((x) => x.id === formationId);
+  const programme = (fse && f?.pdfFse) || f?.pdf || null;
   return [
     {
       group: 'Avant la formation',
@@ -33,7 +39,7 @@ export function sessionDocumentsFor(formationId) {
           bundle: [
             { label: 'Règlement intérieur', url: `${Q}/Reglement_interieur_V1.0.pdf` },
             { label: 'Conditions générales de vente', url: `${Q}/CGV_V1.0.pdf` },
-            { label: 'Programme de la formation', url: programme },
+            { label: fse ? 'Programme de la formation (version FSE)' : 'Programme de la formation', url: programme },
             { label: "Livret d'accueil", url: `${Q}/Livret_accueil_V1.0.pdf` },
           ],
         },
