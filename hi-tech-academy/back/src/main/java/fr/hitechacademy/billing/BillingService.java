@@ -51,6 +51,17 @@ public class BillingService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "La fin de la prestation doit être postérieure ou égale à son début");
         }
+        if ((body.hoursCompleted() == null) != (body.hoursTotal() == null)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Les heures effectuées et les heures totales se renseignent ensemble");
+        }
+        if (body.hoursTotal() != null
+                && (body.hoursTotal().signum() <= 0
+                || body.hoursCompleted().signum() < 0
+                || body.hoursCompleted().compareTo(body.hoursTotal()) > 0)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Les heures effectuées doivent être positives et au plus égales aux heures totales");
+        }
 
         BillingDocument d = new BillingDocument();
         d.setType(body.type());
@@ -67,8 +78,11 @@ public class BillingService {
         d.setClientEmail(trimToNull(body.clientEmail()));
         d.setServiceStartDate(body.serviceStartDate());
         d.setServiceEndDate(body.serviceEndDate());
+        d.setHoursCompleted(body.hoursCompleted());
+        d.setHoursTotal(body.hoursTotal());
         d.setNotes(trimToNull(body.notes()));
         d.setFse(body.fse());
+        d.setOpco(body.opco());
         applyLines(d, body.lines());
         stamp(d, LocalDate.now());
         return repository.save(d);
@@ -100,8 +114,11 @@ public class BillingService {
         invoice.setClientEmail(quote.getClientEmail());
         invoice.setServiceStartDate(quote.getServiceStartDate());
         invoice.setServiceEndDate(quote.getServiceEndDate());
+        invoice.setHoursCompleted(quote.getHoursCompleted());
+        invoice.setHoursTotal(quote.getHoursTotal());
         invoice.setNotes(quote.getNotes());
         invoice.setFse(quote.isFse());
+        invoice.setOpco(quote.isOpco());
         invoice.setSourceQuoteNumber(quote.getNumber());
         for (BillingLine l : quote.getLines()) {
             BillingLine copy = new BillingLine();

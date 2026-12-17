@@ -22,6 +22,14 @@ const ORG = {
   bic: 'QNTOFRP1XXX',
 };
 
+// Facture subrogée (flag opco du document) : le destinataire du PDF devient
+// l'OPCO, le client bénéficiaire reste identifié « pour le compte de ».
+const OPCO = {
+  name: 'OPCO ATLAS',
+  address: '25 quai Panhard et Levassor',
+  postalCity: '75013 Paris',
+};
+
 const MARGIN = 18;
 const NAVY = '#001a4a';
 const BLUE = '#002d74';
@@ -119,30 +127,46 @@ class BillingWriter {
     this.y += 9;
   }
 
-  /** Encadré destinataire (identité et adresse du client). */
+  /**
+   * Encadré destinataire. Cas général : identité et adresse du client.
+   * Document subrogé (d.opco) : adressé à l'OPCO Atlas, le client
+   * bénéficiaire reste identifié « pour le compte de » dans le même encadré.
+   */
   clientBlock(d) {
-    const lines = [];
-    if (d.client_contact_name && d.client_contact_name !== d.client_name) lines.push(d.client_contact_name);
-    lines.push(d.client_address_line);
-    lines.push(`${d.client_postal_code} ${d.client_city}${d.client_country && d.client_country !== 'France' ? ` — ${d.client_country}` : ''}`);
-    if (d.client_siret) lines.push(`SIRET : ${d.client_siret}`);
-    if (d.client_vat_number) lines.push(`TVA intracommunautaire : ${d.client_vat_number}`);
+    const clientLines = [];
+    if (d.client_contact_name && d.client_contact_name !== d.client_name) clientLines.push(d.client_contact_name);
+    clientLines.push(d.client_address_line);
+    clientLines.push(`${d.client_postal_code} ${d.client_city}${d.client_country && d.client_country !== 'France' ? ` — ${d.client_country}` : ''}`);
+    if (d.client_siret) clientLines.push(`SIRET : ${d.client_siret}`);
+    if (d.client_vat_number) clientLines.push(`TVA intracommunautaire : ${d.client_vat_number}`);
 
+    const sections = d.opco
+      ? [
+        { heading: 'ADRESSÉ À', name: OPCO.name, lines: [OPCO.address, OPCO.postalCity] },
+        { heading: 'POUR LE COMPTE DE', name: d.client_name, lines: clientLines },
+      ]
+      : [{ heading: 'ADRESSÉ À', name: d.client_name, lines: clientLines }];
+
+    const sectionH = (s) => 12 + s.lines.length * 4.6;
     const boxW = this.contentWidth * 0.52;
     const boxX = this.pageWidth - MARGIN - boxW;
-    const boxH = 12 + lines.length * 4.6;
+    const boxH = sections.reduce((h, s) => h + sectionH(s), 0) + (sections.length - 1) * 3;
     this.doc.setFillColor('#f0f3fa');
     this.doc.setDrawColor(BORDER).setLineWidth(0.3);
     this.doc.roundedRect(boxX, this.y, boxW, boxH, 1.5, 1.5, 'FD');
-    this.doc.setFont('helvetica', 'normal').setFontSize(7.5).setTextColor(GREY);
-    this.doc.text('ADRESSÉ À', boxX + 4, this.y + 5);
-    this.doc.setFont('helvetica', 'bold').setFontSize(10.5).setTextColor(NAVY);
-    this.doc.text(d.client_name, boxX + 4, this.y + 10);
-    this.doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(INK);
-    let cy = this.y + 14.6;
-    for (const l of lines) {
-      this.doc.text(String(l), boxX + 4, cy);
-      cy += 4.6;
+    let sy = this.y;
+    for (const s of sections) {
+      this.doc.setFont('helvetica', 'normal').setFontSize(7.5).setTextColor(GREY);
+      this.doc.text(s.heading, boxX + 4, sy + 5);
+      this.doc.setFont('helvetica', 'bold').setFontSize(10.5).setTextColor(NAVY);
+      this.doc.text(s.name, boxX + 4, sy + 10);
+      this.doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(INK);
+      let cy = sy + 14.6;
+      for (const l of s.lines) {
+        this.doc.text(String(l), boxX + 4, cy);
+        cy += 4.6;
+      }
+      sy += sectionH(s) + 3;
     }
     this.y += boxH + 9;
   }
@@ -154,6 +178,24 @@ class BillingWriter {
     const text = same
       ? `Date de réalisation de la prestation : le ${formatDateFr(d.service_start_date)}`
       : `Période de réalisation de la prestation : du ${formatDateFr(d.service_start_date)} au ${formatDateFr(d.service_end_date)}`;
+    this.doc.setFont('helvetica', 'normal').setFontSize(9.5).setTextColor(INK);
+    this.doc.text(text, MARGIN, this.y);
+    this.y += 7;
+  }
+
+  /**
+   * Heures de formation effectuées (facturation au prorata des heures
+   * réalisées : le prix des lignes a été ajusté à la création du document).
+   */
+  hoursLine(d) {
+    const done = Number(d.hours_completed);
+    const total = Number(d.hours_total);
+    if (!(done > 0) || !(total > 0)) return;
+    const fmt = (n) => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+    const text = `Heures de formation effectuées : ${fmt(done)} h sur ${fmt(total)} h`
+      + (done < total
+        ? ' — prix ajusté au prorata des heures effectuées (arrondi au centime inférieur).'
+        : '.');
     this.doc.setFont('helvetica', 'normal').setFontSize(9.5).setTextColor(INK);
     this.doc.text(text, MARGIN, this.y);
     this.y += 7;
@@ -293,6 +335,7 @@ function buildBillingPdf(d) {
   w.header(isInvoice ? 'FACTURE' : 'DEVIS', d);
   w.clientBlock(d);
   w.serviceDates(d);
+  w.hoursLine(d);
   w.linesTable(d.lines);
   w.totals(d);
 

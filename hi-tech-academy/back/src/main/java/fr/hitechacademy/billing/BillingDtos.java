@@ -38,9 +38,14 @@ public final class BillingDtos {
             String clientEmail,
             LocalDate serviceStartDate,
             LocalDate serviceEndDate,
+            /** Facturation au prorata : heures effectuées / totales (ensemble ou absentes). */
+            BigDecimal hoursCompleted,
+            BigDecimal hoursTotal,
             String notes,
             /** Formation cofinancée FSE (emblème UE sur le PDF) ; absent = false. */
             boolean fse,
+            /** Facture subrogée adressée à l'OPCO Atlas ; absent = false. */
+            boolean opco,
             @NotEmpty List<@Valid LinePayload> lines) {
     }
 
@@ -66,6 +71,8 @@ public final class BillingDtos {
             LocalDate validUntil,
             LocalDate serviceStartDate,
             LocalDate serviceEndDate,
+            BigDecimal hoursCompleted,
+            BigDecimal hoursTotal,
             String clientName,
             String clientContactName,
             String clientAddressLine,
@@ -81,6 +88,7 @@ public final class BillingDtos {
             BigDecimal totalTtc,
             String notes,
             boolean fse,
+            boolean opco,
             UUID registrationId,
             String sourceQuoteNumber,
             Instant createdAt,
@@ -99,6 +107,8 @@ public final class BillingDtos {
                     d.getValidUntil(),
                     d.getServiceStartDate(),
                     d.getServiceEndDate(),
+                    d.getHoursCompleted(),
+                    d.getHoursTotal(),
                     d.getClientName(),
                     d.getClientContactName(),
                     d.getClientAddressLine(),
@@ -114,6 +124,7 @@ public final class BillingDtos {
                     d.getTotalTtc(),
                     d.getNotes(),
                     d.isFse(),
+                    d.isOpco(),
                     d.getRegistrationId(),
                     d.getSourceQuoteNumber(),
                     d.getCreatedAt(),

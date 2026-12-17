@@ -109,6 +109,22 @@ public class BillingDocument {
     @ColumnDefault("false")
     private boolean fse;
 
+    // Facture subrogée : adressée à l'OPCO Atlas (le client reste identifié
+    // « pour le compte de » sur le PDF). Même contrainte de défaut SQL que fse.
+    @Column(nullable = false)
+    @ColumnDefault("false")
+    private boolean opco;
+
+    // Facturation au prorata des heures réalisées : heures effectuées et
+    // volume total de la formation, renseignés ensemble à la création. Le
+    // front ajuste le prix des lignes (arrondi au centime inférieur) et le
+    // PDF porte la mention des heures.
+    @Column(precision = 6, scale = 2)
+    private BigDecimal hoursCompleted;
+
+    @Column(precision = 6, scale = 2)
+    private BigDecimal hoursTotal;
+
     @Column(nullable = false)
     private Instant createdAt = Instant.now();
 
@@ -192,6 +208,15 @@ public class BillingDocument {
 
     public boolean isFse() { return fse; }
     public void setFse(boolean fse) { this.fse = fse; }
+
+    public boolean isOpco() { return opco; }
+    public void setOpco(boolean opco) { this.opco = opco; }
+
+    public BigDecimal getHoursCompleted() { return hoursCompleted; }
+    public void setHoursCompleted(BigDecimal hoursCompleted) { this.hoursCompleted = hoursCompleted; }
+
+    public BigDecimal getHoursTotal() { return hoursTotal; }
+    public void setHoursTotal(BigDecimal hoursTotal) { this.hoursTotal = hoursTotal; }
 
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }

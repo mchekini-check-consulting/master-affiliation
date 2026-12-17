@@ -57,10 +57,18 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
   const [clientEmail, setClientEmail] = useState('');
   const [serviceStartDate, setServiceStartDate] = useState('');
   const [serviceEndDate, setServiceEndDate] = useState('');
+  // Facturation au prorata des heures réalisées : si les deux champs sont
+  // renseignés, le PU HT des lignes est ajusté (× effectuées / totales,
+  // arrondi au centime inférieur) et le PDF porte la mention des heures.
+  const [hoursCompleted, setHoursCompleted] = useState('');
+  const [hoursTotal, setHoursTotal] = useState('');
   const [notes, setNotes] = useState('');
   // Cofinancement FSE : choisi explicitement à la création, persisté côté
   // back — c'est lui qui déclenche l'emblème UE sur le PDF.
   const [fse, setFse] = useState(false);
+  // Facture subrogée : adressée à l'OPCO Atlas, le client saisi reste
+  // mentionné « pour le compte de » sur le PDF.
+  const [opco, setOpco] = useState(false);
   const [lines, setLines] = useState([emptyLine()]);
   const [registrationId, setRegistrationId] = useState('');
   const [error, setError] = useState(null);
@@ -68,6 +76,14 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
   const [previewUrl, setPreviewUrl] = useState(null);
 
   const isInvoice = type === 'INVOICE';
+
+  const hoursDone = Number(hoursCompleted);
+  const hoursTot = Number(hoursTotal);
+  const hoursSet = isInvoice && hoursDone > 0 && hoursTot > 0 && hoursDone <= hoursTot;
+  const prorated = hoursSet && hoursDone < hoursTot;
+  const effectivePu = (pu) => (prorated
+    ? Math.floor(((Number(pu) || 0) * hoursDone * 100) / hoursTot + 1e-7) / 100
+    : Number(pu) || 0);
 
   // Aperçu du document tel qu'il sera émis (numéro et dates simulés :
   // ils sont attribués par le serveur à l'émission).
@@ -83,6 +99,8 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
       valid_until: iso(limit),
       service_start_date: serviceStartDate || null,
       service_end_date: serviceEndDate || serviceStartDate || null,
+      hours_completed: hoursSet ? hoursDone : null,
+      hours_total: hoursSet ? hoursTot : null,
       client_name: clientName || '—',
       client_contact_name: clientContactName || null,
       client_address_line: clientAddressLine || '—',
@@ -93,10 +111,11 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
       client_vat_number: clientVatNumber || null,
       notes: notes || null,
       fse,
+      opco: isInvoice && opco,
       lines: lines.map((l) => ({
         description: l.description || '—',
         quantity: Number(l.quantity) || 0,
-        unit_price_ht: Number(l.unit_price_ht) || 0,
+        unit_price_ht: effectivePu(l.unit_price_ht),
         vat_rate: Number(l.vat_rate) || 0,
       })),
       total_ht: totals.ht,
@@ -136,16 +155,25 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
   const totals = useMemo(() => {
     let ht = 0;
     let vat = 0;
+    let fullHt = 0;
     for (const l of lines) {
-      const lineHt = (Number(l.quantity) || 0) * (Number(l.unit_price_ht) || 0);
+      const qty = Number(l.quantity) || 0;
+      fullHt += qty * (Number(l.unit_price_ht) || 0);
+      const lineHt = qty * effectivePu(l.unit_price_ht);
       ht += lineHt;
       vat += lineHt * ((Number(l.vat_rate) || 0) / 100);
     }
-    return { ht, vat, ttc: ht + vat };
-  }, [lines]);
+    return { ht, vat, ttc: ht + vat, fullHt };
+  }, [lines, prorated, hoursDone, hoursTot]);
 
   const submit = async (e) => {
     e.preventDefault();
+    if (isInvoice && (hoursCompleted || hoursTotal) && !hoursSet) {
+      setError(hoursDone > hoursTot
+        ? 'Les heures effectuées ne peuvent pas dépasser les heures totales de la formation.'
+        : 'Renseignez à la fois les heures effectuées et les heures totales de la formation.');
+      return;
+    }
     setSubmitting(true);
     setError(null);
     try {
@@ -162,12 +190,15 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
         client_email: clientEmail || null,
         service_start_date: serviceStartDate || null,
         service_end_date: serviceEndDate || serviceStartDate || null,
+        hours_completed: hoursSet ? hoursDone : null,
+        hours_total: hoursSet ? hoursTot : null,
         notes: notes || null,
         fse,
+        opco: isInvoice && opco,
         lines: lines.map((l) => ({
           description: l.description,
           quantity: Number(l.quantity),
-          unit_price_ht: Number(l.unit_price_ht),
+          unit_price_ht: effectivePu(l.unit_price_ht),
           vat_rate: Number(l.vat_rate),
         })),
       });
@@ -291,6 +322,31 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
             </label>
           </div>
 
+          {isInvoice && (
+            <div>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <label className="block">
+                  <span className={labelClass} style={labelStyle}>Heures effectuées</span>
+                  <input
+                    type="number" min="0" step="0.25" placeholder="ex. 42"
+                    value={hoursCompleted} onChange={(e) => setHoursCompleted(e.target.value)}
+                    className={inputClass} style={inputStyle} />
+                </label>
+                <label className="block">
+                  <span className={labelClass} style={labelStyle}>Heures totales de la formation</span>
+                  <input
+                    type="number" min="0" step="0.25" placeholder="ex. 45"
+                    value={hoursTotal} onChange={(e) => setHoursTotal(e.target.value)}
+                    className={inputClass} style={inputStyle} />
+                </label>
+              </div>
+              <p className="text-[11px] mt-1.5" style={{ color: '#6b7a9b', ...bodyFont }}>
+                Si renseignées, le PU HT des lignes est ajusté au prorata des heures effectuées
+                (arrondi au centime inférieur) et la facture porte la mention des heures.
+              </p>
+            </div>
+          )}
+
           {/* Lignes de prestation */}
           <div>
             <span className={labelClass} style={labelStyle}>
@@ -342,10 +398,27 @@ function CreateForm({ auth, type, registrations, onClose, onCreated }) {
             Formation cofinancée FSE (ajoute l'emblème UE sur le document)
           </label>
 
+          {isInvoice && (
+            <label className="flex items-start gap-2 text-sm" style={{ color: '#001a4a', ...bodyFont }}>
+              <input type="checkbox" className="mt-0.5" checked={opco} onChange={(e) => setOpco(e.target.checked)} />
+              <span>
+                Facture adressée à l'OPCO Atlas (subrogation) — destinataire du PDF :
+                OPCO ATLAS, 25 quai Panhard et Levassor, 75013 Paris ; le client saisi
+                ci-dessus reste mentionné « pour le compte de ».
+              </span>
+            </label>
+          )}
+
           <p
             className="text-sm rounded-xl px-4 py-3 font-semibold"
             style={{ background: '#f0f3fa', color: '#001a4a', ...headingFont }}>
             Total HT : {money(totals.ht)} — TVA 20 % : {money(totals.vat)} — Total TTC : {money(totals.ttc)}
+            {prorated && (
+              <span className="block text-xs font-normal mt-1" style={{ color: '#6b7a9b', ...bodyFont }}>
+                Prix ajusté au prorata : {hoursCompleted} h effectuées sur {hoursTotal} h
+                (plein tarif {money(totals.fullHt)} HT, arrondi au centime inférieur).
+              </span>
+            )}
           </p>
         </div>
 
@@ -564,6 +637,11 @@ export default function BillingView({ auth }) {
                       <p className="text-xs" style={{ color: '#6b7a9b', ...bodyFont }}>
                         {d.client_email || d.client_contact_name || `${d.client_postal_code} ${d.client_city}`}
                       </p>
+                      {d.opco && (
+                        <p className="text-[11px] font-semibold" style={{ color: '#005064', ...headingFont }}>
+                          Adressée à l'OPCO Atlas
+                        </p>
+                      )}
                     </td>
                     <td className="px-4 py-3.5 text-sm font-semibold whitespace-nowrap" style={{ color: '#001a4a', ...headingFont }}>
                       {money(d.total_ttc)}
