@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * Contenu du test de positionnement « L'essentiel des agents IA : concevoir,
- * sécuriser et déployer son premier agent » (V1.0 du 26/12/2026). Le test
+ * sécuriser et déployer son premier agent » (V1.0 du 15/11/2026). Le test
  * vérifie le prérequis (usage d'une IA générative) et situe les notions sur
  * les agents (prompt système, rôles, MCP, gateway, coûts, evals, sécurité)
  * pour adapter la session ; il n'est pas éliminatoire. Les bonnes réponses

@@ -547,12 +547,12 @@ export const formations = [
     tag: 'Intelligence Artificielle',
     title: "L'essentiel des agents IA : concevoir, sécuriser et déployer son premier agent",
     description:
-      "Créez votre premier agent IA de bout en bout en une journée : comprendre les fondamentaux (LLM, prompt système et identité de l'agent, gestion des rôles), concevoir son architecture (outils, MCP, AI gateway, routeur et optimisation des coûts), le sécuriser contre les prompt injections, l'évaluer avec des evals et le monitorer. Format intensif de 7 heures : 3 h 30 de concepts, 2 h 30 de pratique accélérée sur un cas d'usage fil rouge, 1 h d'évaluation corrigée en séance.",
+      "Créez votre premier agent IA de bout en bout en 7 heures : comprendre les fondamentaux (LLM, prompt système et identité de l'agent, gestion des rôles), concevoir son architecture (outils, MCP, AI gateway, routeur et optimisation des coûts), le sécuriser contre les prompt injections, l'évaluer avec des evals et le monitorer. Format intensif : 3 h 30 de concepts, 2 h 30 de pratique accélérée sur un cas d'usage fil rouge, 1 h d'évaluation corrigée en séance.",
     image: '/images/essentiel-agents-ia.jpg',
     version: 'Programme V1.0',
     pdf: '/documents/Programme_Essentiel_Agents_IA_V1.0.pdf',
     keyFacts: [
-      { icon: Clock, label: 'Durée', value: '7 h sur 1 journée, à distance (planning défini à l’inscription)' },
+      { icon: Clock, label: 'Durée', value: '7 h, séances à distance (planning défini à l’inscription)' },
       { icon: Monitor, label: 'Modalité', value: '100 % à distance (classe virtuelle Google Meet)' },
       { icon: Euro, label: 'Tarif', value: '1 000 € HT (1 200 € TTC) / stagiaire, forfait 7 h' },
       { icon: CalendarClock, label: "Délai d'accès", value: '1 jour minimum entre la demande et le début' },
@@ -630,7 +630,7 @@ export const formations = [
           <ul className="list-disc pl-5 space-y-1">
             <li>Inscription par e-mail (<a href="mailto:contact@hi-techacademy.fr" className="underline">contact@hi-techacademy.fr</a>), téléphone (<a href="tel:+33751474135" className="underline">07 51 47 41 35</a>) ou via le formulaire de contact du site.</li>
             <li>Délai d'accès : 1 jour minimum entre la demande et le début de la formation (hors prise en charge financeur).</li>
-            <li>Ouverture de la session à partir de 1 participant ; la journée de formation (7 h) est planifiée avec les participants à l'inscription.</li>
+            <li>Ouverture de la session à partir de 1 participant ; le planning des 7 h de formation est défini avec les participants à l'inscription.</li>
             <li>
               Avant l'entrée en formation, chaque apprenant reçoit le{' '}
               <a href="/documents/qualiopi/Livret_accueil_V1.0.pdf" target="_blank" rel="noopener noreferrer" className="underline">

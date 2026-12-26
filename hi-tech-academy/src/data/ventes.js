@@ -358,7 +358,7 @@ export const ventes = {
   },
 
   'essentiel-agents-ia': {
-    accroche: 'Votre premier agent IA, conçu, sécurisé et monitoré. En une journée.',
+    accroche: 'Votre premier agent IA, conçu, sécurisé et monitoré. En 7 heures.',
     promesse:
       "Aujourd'hui, vous utilisez l'IA en mode question-réponse. En 7 heures, vous comprenez ce qui fait un agent "
       + '(prompt système, outils, MCP, coûts) et vous en construisez un de bout en bout : conçu, connecté, protégé '
@@ -406,7 +406,7 @@ export const ventes = {
         "Vous utilisez déjà ChatGPT ou Claude et voulez passer du chat à l'action.",
         "On vous parle d'agents, de MCP ou d'evals en réunion et vous voulez comprendre, concrètement.",
         'Vous voulez créer un premier agent utile sans dépendre d\'un développeur.',
-        "Vous n'avez qu'une journée à y consacrer.",
+        "Vous n'avez que quelques heures à y consacrer.",
       ],
       pasPour: [
         { texte: "Vous voulez d'abord acquérir les bases de l'IA générative au quotidien", redirige: 'essentiel-ia' },
@@ -414,8 +414,8 @@ export const ventes = {
         { texte: 'Vous voulez lancer un business entier opéré par des agents IA', redirige: 'ia-for-business' },
       ],
     },
-    ctaUrgence: 'Sessions dès 1 participant, accès sous 24 h : une seule journée à bloquer dans votre agenda.',
-    ctaProjection: 'À la fin de la journée, votre agent tournera déjà, garde-fous et suivi des coûts compris.',
+    ctaUrgence: 'Sessions dès 1 participant, accès sous 24 h : 7 heures suffisent pour passer du chat à l\'agent.',
+    ctaProjection: 'À la fin de la formation, votre agent tournera déjà, garde-fous et suivi des coûts compris.',
     // Preuves de la page de vente — À FOURNIR avant mise en ligne. Une chaîne
     // vide masque l'élément ; ne rien inventer (voir PREUVES_VIDES).
     preuves: {
@@ -429,7 +429,7 @@ export const ventes = {
       formateur: null,
     },
     argumentsMarketing: [
-      '7 heures, une journée : le format le plus court du catalogue pour entrer dans les agents IA',
+      '7 heures : le format le plus court du catalogue pour entrer dans les agents IA',
       "Un fil rouge de bout en bout : un agent conçu, sécurisé, testé et monitoré pendant la session",
       'Aucun code : atelier sur plateformes no-code, accessible à tous les métiers',
     ],

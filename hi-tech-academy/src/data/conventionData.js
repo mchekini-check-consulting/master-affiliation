@@ -73,14 +73,14 @@ export const CONVENTION_DATA = {
       'Créer, sur une plateforme no-code, un premier agent complet : conçu, sécurisé, testé et monitoré.',
     ],
     contenu:
-      "Cette formation intensive d'une journée permet de comprendre et de créer un agent IA de bout en bout : " +
+      "Cette formation intensive de 7 heures permet de comprendre et de créer un agent IA de bout en bout : " +
       "fondamentaux des modèles (LLM, tokens, contexte), identité de l'agent (prompt système, gestion des rôles), " +
       'architecture (outils, MCP, AI gateway, routeur de modèles et optimisation des coûts), sécurité (prompt ' +
       'injection, garde-fous), évaluation (evals) et monitoring. Un atelier fil rouge de 2 h 30 sur plateforme ' +
       "no-code applique l'ensemble sur un cas d'usage concret (l'assistant interne de l'ESN Novalis), suivi " +
       "d'une évaluation finale corrigée en séance.",
     nature: 'Action réalisée en distanciel (classe virtuelle synchrone Google Meet)',
-    dureeLabel: '7 heures, en 1 journée à distance',
+    dureeLabel: '7 heures, réparties en séances à distance',
     prerequis: [
       'Pratique numérique régulière : ordinateur, navigateur web, messagerie et bureautique.',
       'Avoir déjà utilisé une IA générative (ChatGPT, Claude, Gemini…), même occasionnellement.',
