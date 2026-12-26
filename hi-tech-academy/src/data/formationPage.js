@@ -308,6 +308,27 @@ const pages = {
     ],
   },
 
+  'essentiel-agents-ia': {
+    objectifs: [
+      { icon: Brain, titre: 'Comprendre LLM et agents', texte: 'Tokens, contexte, limites : les bases utiles.' },
+      { icon: PenLine, titre: "Définir l'identité de votre agent", texte: 'Prompt système et gestion des rôles.' },
+      { icon: Boxes, titre: "Concevoir l'architecture", texte: 'Outils, MCP, AI gateway, routeur de modèles.' },
+      { icon: ShieldCheck, titre: 'Sécuriser votre agent', texte: 'Prompt injection et garde-fous.' },
+      { icon: BarChart3, titre: 'Évaluer et monitorer', texte: 'Evals, qualité, coûts et dérives.' },
+      { icon: Bot, titre: 'Créer votre premier agent', texte: 'De bout en bout, sans code.' },
+    ],
+    personas: [
+      { icon: Users, titre: 'Tous profils, tous métiers', texte: 'Utiliser déjà une IA générative suffit.' },
+      { icon: Briefcase, titre: 'Indépendants et salariés', texte: "Qui veulent passer du chat à l'action." },
+      { icon: UserCog, titre: 'Responsables et chefs de projet', texte: "Qui doivent cadrer des projets d'agents IA." },
+    ],
+    prerequis: [
+      'Pratique numérique régulière (navigateur, messagerie, bureautique)',
+      'Avoir déjà utilisé une IA générative (ChatGPT, Claude, Gemini…)',
+      'Aucun code : atelier sur plateformes no-code',
+    ],
+  },
+
   'ia-for-business': {
     objectifs: [
       { icon: Sparkles, titre: 'Identifier les cas d’usage rentables', texte: 'Là où l’IA crée réellement de la valeur.' },

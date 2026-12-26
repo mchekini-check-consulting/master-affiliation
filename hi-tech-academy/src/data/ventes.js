@@ -357,6 +357,84 @@ export const ventes = {
     ],
   },
 
+  'essentiel-agents-ia': {
+    accroche: 'Votre premier agent IA, conçu, sécurisé et monitoré. En une journée.',
+    promesse:
+      "Aujourd'hui, vous utilisez l'IA en mode question-réponse. En 7 heures, vous comprenez ce qui fait un agent "
+      + '(prompt système, outils, MCP, coûts) et vous en construisez un de bout en bout : conçu, connecté, protégé '
+      + 'contre les prompt injections, testé avec des evals et monitoré. Sans écrire une ligne de code.',
+    clusters: [
+      {
+        titre: 'Comprenez enfin ce qui se cache derrière un agent IA',
+        items: [
+          'LLM, tokens, contexte : les bases expliquées simplement, sans jargon inutile',
+          "Chatbot ou agent : la différence qui change tout (répondre, ou agir)",
+          "Le prompt système : l'identité de votre agent, sa mission et ses limites",
+          'Les rôles system / user / assistant : qui parle, qui décide, qui répond',
+        ],
+      },
+      {
+        titre: "L'architecture d'un agent, expliquée simplement",
+        items: [
+          "Outils et function calling : donnez des bras à votre agent",
+          'MCP : le standard qui connecte votre agent à vos outils et vos données',
+          'AI gateway : un point de contrôle unique sur les accès et les quotas',
+          'Routeur de modèles : la bonne requête vers le bon modèle, au bon prix',
+        ],
+      },
+      {
+        titre: 'Sécurité, qualité, coûts : gardez la main',
+        items: [
+          'Prompt injection : l\'attaque n° 1 contre les agents, et comment la bloquer',
+          'Garde-fous : ce que votre agent ne doit jamais faire, jamais dire',
+          'Evals : mesurez la qualité des réponses avant et après chaque changement',
+          'Monitoring : suivez qualité, coûts et dérives une fois l\'agent en service',
+        ],
+      },
+      {
+        titre: 'Atelier fil rouge : votre agent de bout en bout',
+        items: [
+          "Un cas d'usage complet : l'assistant interne de l'ESN Novalis",
+          'Vous concevez, connectez, sécurisez, testez et monitorez, étape par étape',
+          'Plateformes no-code : aucun environnement à installer, aucun code à écrire',
+          'Vous repartez avec la méthode et la grille de contrôle, applicables à VOS agents',
+        ],
+      },
+    ],
+    cible: {
+      pour: [
+        "Vous utilisez déjà ChatGPT ou Claude et voulez passer du chat à l'action.",
+        "On vous parle d'agents, de MCP ou d'evals en réunion et vous voulez comprendre, concrètement.",
+        'Vous voulez créer un premier agent utile sans dépendre d\'un développeur.',
+        "Vous n'avez qu'une journée à y consacrer.",
+      ],
+      pasPour: [
+        { texte: "Vous voulez d'abord acquérir les bases de l'IA générative au quotidien", redirige: 'essentiel-ia' },
+        { texte: 'Vous êtes développeur et voulez construire des agents en production, avec du code', redirige: 'ia-for-tech' },
+        { texte: 'Vous voulez lancer un business entier opéré par des agents IA', redirige: 'ia-for-business' },
+      ],
+    },
+    ctaUrgence: 'Sessions dès 1 participant, accès sous 24 h : une seule journée à bloquer dans votre agenda.',
+    ctaProjection: 'À la fin de la journée, votre agent tournera déjà, garde-fous et suivi des coûts compris.',
+    // Preuves de la page de vente — À FOURNIR avant mise en ligne. Une chaîne
+    // vide masque l'élément ; ne rien inventer (voir PREUVES_VIDES).
+    preuves: {
+      hero: { image: '/images/essentiel-agents-ia.jpg', alt: "Illustration d'un agent IA connecté à ses outils", sousTitre: '', position: 'center' },
+      captures: [
+        { image: '', legende: '' },
+        { image: '', legende: '' },
+        { image: '', legende: '' },
+      ],
+      temoignages: [],
+      formateur: null,
+    },
+    argumentsMarketing: [
+      '7 heures, une journée : le format le plus court du catalogue pour entrer dans les agents IA',
+      "Un fil rouge de bout en bout : un agent conçu, sécurisé, testé et monitoré pendant la session",
+      'Aucun code : atelier sur plateformes no-code, accessible à tous les métiers',
+    ],
+  },
+
   'ia-for-business': {
     accroche: 'Et si des agents IA travaillaient pour votre business pendant que vous dormez ?',
     promesse:

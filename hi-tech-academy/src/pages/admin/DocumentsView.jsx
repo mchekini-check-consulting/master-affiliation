@@ -73,6 +73,18 @@ const SECTIONS = [
     ],
   },
   {
+    title: "Formation L'essentiel des agents IA : concevoir, sécuriser et déployer son premier agent",
+    documents: [
+      { title: 'Programme de formation', file: `${BASE}/Programme_Essentiel_Agents_IA_V1.0.pdf`, icon: GraduationCap },
+      { title: 'Déroulé pédagogique', file: `${BASE}/Deroule_pedagogique_Essentiel_Agents_IA_V1.0.pdf`, icon: LayoutList },
+      { title: 'Support de cours', file: `${BASE}/Support_de_cours_Essentiel_Agents_IA_V1.0.pdf`, icon: FileText },
+      { title: 'Test de positionnement', file: `${BASE}/Test_positionnement_Essentiel_Agents_IA.pdf`, icon: SearchCheck },
+      { title: 'Évaluation finale (QCM)', file: `${BASE}/Evaluation_finale_QCM_Essentiel_Agents_IA.pdf`, icon: ClipboardCheck },
+      { title: 'Tableau croisé objectifs / contenus / évaluations', file: `${BASE}/Tableau_croise_Essentiel_Agents_IA_V1.0.pdf`, icon: ClipboardList },
+      { title: 'Plaquette commerciale', file: `${BASE}/Plaquette_Essentiel_Agents_IA_V1.0.pdf`, icon: Presentation },
+    ],
+  },
+  {
     title: 'Formation IA for Business',
     documents: [
       { title: 'Programme de formation', file: `${BASE}/Programme_IA_For_Business_V1.1.pdf`, icon: GraduationCap },

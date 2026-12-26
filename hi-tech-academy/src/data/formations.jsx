@@ -543,6 +543,142 @@ export const formations = [
     ],
   },
   {
+    id: 'essentiel-agents-ia',
+    tag: 'Intelligence Artificielle',
+    title: "L'essentiel des agents IA : concevoir, sécuriser et déployer son premier agent",
+    description:
+      "Créez votre premier agent IA de bout en bout en une journée : comprendre les fondamentaux (LLM, prompt système et identité de l'agent, gestion des rôles), concevoir son architecture (outils, MCP, AI gateway, routeur et optimisation des coûts), le sécuriser contre les prompt injections, l'évaluer avec des evals et le monitorer. Format intensif de 7 heures : 3 h 30 de concepts, 2 h 30 de pratique accélérée sur un cas d'usage fil rouge, 1 h d'évaluation corrigée en séance.",
+    image: '/images/essentiel-agents-ia.jpg',
+    version: 'Programme V1.0',
+    pdf: '/documents/Programme_Essentiel_Agents_IA_V1.0.pdf',
+    keyFacts: [
+      { icon: Clock, label: 'Durée', value: '7 h sur 1 journée, à distance (planning défini à l’inscription)' },
+      { icon: Monitor, label: 'Modalité', value: '100 % à distance (classe virtuelle Google Meet)' },
+      { icon: Euro, label: 'Tarif', value: '1 000 € HT (1 200 € TTC) / stagiaire, forfait 7 h' },
+      { icon: CalendarClock, label: "Délai d'accès", value: '1 jour minimum entre la demande et le début' },
+      { icon: Users, label: 'Effectif', value: 'À partir de 1 participant' },
+      { icon: Award, label: 'Sanction', value: 'Attestation de fin de formation' },
+    ],
+    qualiopiSections: [
+      {
+        id: 'public-prerequis',
+        title: 'Public visé et prérequis',
+        content: (
+          <>
+            <p className="mb-2">
+              <strong>Public concerné :</strong> toute personne à l'aise avec le numérique et utilisant
+              déjà une IA générative (entrepreneurs, indépendants, salariés), souhaitant créer son
+              premier agent IA sans écrire de code.
+            </p>
+            <p className="mb-1"><strong>Prérequis :</strong></p>
+            <ul className="list-disc pl-5 space-y-1">
+              <li>Pratique numérique régulière : ordinateur, navigateur web, messagerie et bureautique.</li>
+              <li>Avoir déjà utilisé une IA générative (ChatGPT, Claude, Gemini…), même occasionnellement.</li>
+              <li>Aucun code requis : l'atelier se fait sur des plateformes no-code.</li>
+            </ul>
+            <p className="mt-2">
+              Un test de positionnement est réalisé à l'entrée : il sert d'état des lieux pour adapter
+              la session au niveau des participants (il n'est pas éliminatoire).
+            </p>
+          </>
+        ),
+      },
+      {
+        id: 'objectifs',
+        title: 'Objectifs opérationnels et évaluables',
+        content: (
+          <>
+            <p className="mb-2">À l'issue de la formation, le participant sera capable de :</p>
+            <ol className="list-decimal pl-5 space-y-1">
+              <li>Expliquer le fonctionnement d'un LLM et d'un agent IA (tokens, contexte, limites) et distinguer un agent d'un simple assistant conversationnel.</li>
+              <li>Définir l'identité d'un agent : rédiger un prompt système efficace et structurer les rôles (system, user, assistant) pour optimiser le contexte.</li>
+              <li>Concevoir l'architecture d'un agent de bout en bout : outils, connexions MCP, AI gateway et routeur de modèles pour maîtriser les coûts.</li>
+              <li>Sécuriser un agent contre les usages malveillants, notamment la prompt injection, avec des garde-fous adaptés.</li>
+              <li>Évaluer et monitorer un agent : mettre en place des evals simples et suivre qualité, coûts et dérives en exploitation.</li>
+              <li>Créer, sur une plateforme no-code, un premier agent complet : conçu, sécurisé, testé et monitoré.</li>
+            </ol>
+          </>
+        ),
+      },
+      {
+        id: 'methodes',
+        title: 'Méthodes et moyens mobilisés',
+        content: (
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Concepts illustrés de démonstrations en direct sur de vrais outils (3 h 30), puis atelier fil rouge guidé (2 h 30) : chaque participant construit son agent sur son propre poste.</li>
+            <li>Atelier sur plateformes no-code : aucun environnement technique à installer.</li>
+            <li>Classe virtuelle synchrone Google Meet (caméra, partage d'écran, suivi de connexion).</li>
+            <li>Support de cours, pas-à-pas de l'atelier et grille de contrôle (sécurité, evals, monitoring) téléchargeables sur l'espace de la formation.</li>
+          </ul>
+        ),
+      },
+      {
+        id: 'evaluation',
+        title: "Modalités d'évaluation et de suivi",
+        content: (
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Avant :</strong> questionnaire d'analyse du besoin et des attentes ; test de positionnement (état des lieux, non éliminatoire).</li>
+            <li><strong>Pendant :</strong> atelier fil rouge corrigé en séance, émargement par demi-journée et rapport de connexion Google Meet.</li>
+            <li><strong>En fin de formation :</strong> évaluation finale des acquis lors de la dernière heure (QCM /10 corrigé en séance + atelier fil rouge /10 noté par le formateur, seuil indicatif 60 %), questionnaires de satisfaction à chaud puis à froid, attestation de fin de formation.</li>
+          </ul>
+        ),
+      },
+      {
+        id: 'acces',
+        title: "Modalités et délais d'accès",
+        content: (
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Inscription par e-mail (<a href="mailto:contact@hi-techacademy.fr" className="underline">contact@hi-techacademy.fr</a>), téléphone (<a href="tel:+33751474135" className="underline">07 51 47 41 35</a>) ou via le formulaire de contact du site.</li>
+            <li>Délai d'accès : 1 jour minimum entre la demande et le début de la formation (hors prise en charge financeur).</li>
+            <li>Ouverture de la session à partir de 1 participant ; la journée de formation (7 h) est planifiée avec les participants à l'inscription.</li>
+            <li>
+              Avant l'entrée en formation, chaque apprenant reçoit le{' '}
+              <a href="/documents/qualiopi/Livret_accueil_V1.0.pdf" target="_blank" rel="noopener noreferrer" className="underline">
+                livret d'accueil (PDF)
+              </a>{' '}
+              et le{' '}
+              <a href="/documents/qualiopi/Reglement_interieur_V1.0.pdf" target="_blank" rel="noopener noreferrer" className="underline">
+                règlement intérieur (PDF)
+              </a>.
+            </li>
+          </ul>
+        ),
+      },
+      {
+        id: 'handicap',
+        title: 'Accessibilité aux personnes en situation de handicap',
+        content: (
+          <>
+            <p className="mb-2">
+              Nos formations à distance peuvent être adaptées aux personnes en situation de handicap. Lors de
+              l'inscription, le référent handicap étudie avec le candidat les aménagements nécessaires et mobilise
+              si besoin son réseau de partenaires.
+            </p>
+            <p className="mb-2">
+              <strong>Référent handicap :</strong> Mahdi CHEKINI (<a href="mailto:contact@hi-techacademy.fr" className="underline">contact@hi-techacademy.fr</a>, <a href="tel:+33751474135" className="underline">07 51 47 41 35</a>)
+            </p>
+            <p>
+              <a href="/documents/qualiopi/Accessibilite_handicap_V1.0.pdf" target="_blank" rel="noopener noreferrer" className="underline">
+                Consulter notre politique d'accessibilité (PDF)
+              </a>
+            </p>
+          </>
+        ),
+      },
+      {
+        id: 'indicateurs',
+        title: 'Indicateurs de résultats',
+        content: (
+          <p>
+            Hi-Tech Academy est nouvel entrant pour cette action de formation. Les indicateurs de résultats
+            (taux de satisfaction, atteinte des objectifs, assiduité) sont mis en place dès la première session
+            et publiés sur cette page.
+          </p>
+        ),
+      },
+    ],
+  },
+  {
     id: 'ia-for-business',
     tag: 'Intelligence Artificielle',
     title: 'IA for Business',
@@ -1001,10 +1137,17 @@ const essentielIaNeedsLevels = [
   { key: 'levelDocker', field: 'level_docker', label: 'Cas d\'usage IA dans votre métier (rédaction, analyse, automatisation)', options: ['Débutant', 'Intermédiaire', 'Confirmé'] },
 ];
 
+const essentielAgentsIaNeedsLevels = [
+  { key: 'levelLinux', field: 'level_linux', label: 'Êtes-vous à l\'aise sur le web et les outils numériques (navigation, e-mail, bureautique) ?', options: ['Débutant', 'Intermédiaire', 'Confirmé'] },
+  { key: 'levelKubernetes', field: 'level_kubernetes', label: 'Avez-vous déjà utilisé une IA générative (ChatGPT, Claude, Gemini…) ?', options: ['Aucune notion', 'Notions', 'Déjà utilisé'] },
+  { key: 'levelDocker', field: 'level_docker', label: 'Création d\'agents IA et automatisation (GPTs personnalisés, assistants, connecteurs)', options: ['Débutant', 'Intermédiaire', 'Confirmé'] },
+];
+
 const needsLevelsByFormation = {
   'facturation-electronique-pennylane': pennylaneNeedsLevels,
   'ia-pour-tous': iaNeedsLevels,
   'essentiel-ia': essentielIaNeedsLevels,
+  'essentiel-agents-ia': essentielAgentsIaNeedsLevels,
   'ia-for-business': iaBusinessNeedsLevels,
   'ia-for-tech': iaTechNeedsLevels,
   'management-processus-ia': managementIaNeedsLevels,
@@ -1093,10 +1236,22 @@ const essentielIaQuizTexts = {
     + "/20 est reporté sur l'attestation de fin de formation (seuil indicatif : 60 %).",
 };
 
+const essentielAgentsIaQuizTexts = {
+  intro: "Ce test fait un état des lieux de vos notions sur les agents IA (prompt système, MCP, coûts, sécurité) pour adapter l'animation à vos besoins. Il n'est pas éliminatoire.",
+  selfLevelQuestion: 'Où en êtes-vous dans la création d\'agents IA ?',
+  selfLevelMissing: 'Auto-évaluation agents IA',
+  selfLevelPdfLabel: 'Niveau déclaré en création d\'agents IA',
+  knowledgeSection: 'Connaissances agents IA (facultatif)',
+  purposeQuestion: 'Selon vous, à quoi sert un agent IA, et qu\'aimeriez-vous automatiser dans votre quotidien ?',
+  finalPracticalNote: 'Partie B (atelier fil rouge : agent conçu, sécurisé, testé et monitoré pendant la session) évaluée par le formateur ; le total '
+    + '/20 est reporté sur l\'attestation de fin de formation (seuil indicatif : 60 %).',
+};
+
 const quizTextsByFormation = {
   'facturation-electronique-pennylane': pennylaneQuizTexts,
   'ia-pour-tous': iaQuizTexts,
   'essentiel-ia': essentielIaQuizTexts,
+  'essentiel-agents-ia': essentielAgentsIaQuizTexts,
   'ia-for-business': iaBusinessQuizTexts,
   'ia-for-tech': iaTechQuizTexts,
   'management-processus-ia': managementIaQuizTexts,

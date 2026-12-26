@@ -59,6 +59,58 @@ export const CONVENTION_DATA = {
       'Évaluation à froid via questionnaire de satisfaction post-formation',
     ],
   },
+  'essentiel-agents-ia': {
+    // Article 1 — objet
+    categorieAction:
+      "En l'espèce, l'action de formation prévue par la présente convention s'inscrit selon l'article " +
+      "L.6313-1 du Code du travail dans le champ de l'acquisition, de l'entretien ou du perfectionnement des compétences.",
+    objectifs: [
+      "Expliquer le fonctionnement d'un LLM et d'un agent IA (tokens, contexte, limites) et distinguer un agent d'un simple assistant conversationnel.",
+      "Définir l'identité d'un agent : rédiger un prompt système efficace et structurer les rôles (system, user, assistant) pour optimiser le contexte.",
+      "Concevoir l'architecture d'un agent de bout en bout : outils, connexions MCP, AI gateway et routeur de modèles pour maîtriser les coûts.",
+      'Sécuriser un agent contre les usages malveillants, notamment la prompt injection, avec des garde-fous adaptés.',
+      'Évaluer et monitorer un agent : mettre en place des evals simples et suivre qualité, coûts et dérives en exploitation.',
+      'Créer, sur une plateforme no-code, un premier agent complet : conçu, sécurisé, testé et monitoré.',
+    ],
+    contenu:
+      "Cette formation intensive d'une journée permet de comprendre et de créer un agent IA de bout en bout : " +
+      "fondamentaux des modèles (LLM, tokens, contexte), identité de l'agent (prompt système, gestion des rôles), " +
+      'architecture (outils, MCP, AI gateway, routeur de modèles et optimisation des coûts), sécurité (prompt ' +
+      'injection, garde-fous), évaluation (evals) et monitoring. Un atelier fil rouge de 2 h 30 sur plateforme ' +
+      "no-code applique l'ensemble sur un cas d'usage concret (l'assistant interne de l'ESN Novalis), suivi " +
+      "d'une évaluation finale corrigée en séance.",
+    nature: 'Action réalisée en distanciel (classe virtuelle synchrone Google Meet)',
+    dureeLabel: '7 heures, en 1 journée à distance',
+    prerequis: [
+      'Pratique numérique régulière : ordinateur, navigateur web, messagerie et bureautique.',
+      'Avoir déjà utilisé une IA générative (ChatGPT, Claude, Gemini…), même occasionnellement.',
+      "Aucun code requis : l'atelier se fait sur des plateformes no-code.",
+    ],
+    // Article 2 — effectif formé
+    publicVise:
+      "Toute personne à l'aise avec le numérique et utilisant déjà une IA générative (entrepreneurs, " +
+      'indépendants, salariés), souhaitant créer son premier agent IA sans écrire de code.',
+    // Article 5 — moyens pédagogiques et techniques
+    moyensPedagogiques: [
+      'Concepts illustrés de démonstrations en direct sur de vrais outils (3 h 30), puis atelier fil rouge guidé (2 h 30) : chaque participant construit son agent sur son propre poste.',
+      'Atelier sur plateformes no-code : aucun environnement technique à installer.',
+      "Classe virtuelle synchrone Google Meet (caméra, partage d'écran, suivi de connexion).",
+      "Support de cours, pas-à-pas de l'atelier et grille de contrôle (sécurité, evals, monitoring) téléchargeables.",
+    ],
+    // Article 6 — suivi de l'exécution
+    suiviExecution: [
+      "Feuille d'émargement signée par demi-journée",
+      'Rapport de connexion Google Meet pour suivi de présence',
+      'Questionnaire de satisfaction à chaud en fin de formation',
+      "Attestation de fin de formation (objectifs, nature, durée, résultats de l'évaluation)",
+    ],
+    // Article 7 — appréciation des résultats
+    appreciationResultats: [
+      "Positionnement initial via test de positionnement et questionnaire d'analyse du besoin",
+      'Évaluation finale des acquis par QCM corrigé en séance et atelier fil rouge noté par le formateur',
+      'Évaluation à froid via questionnaire de satisfaction post-formation',
+    ],
+  },
   'ia-for-tech': {
     categorieAction:
       "En l'espèce, l'action de formation prévue par la présente convention s'inscrit selon l'article " +

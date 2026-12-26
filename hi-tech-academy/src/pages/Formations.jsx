@@ -138,7 +138,9 @@ export default function Formations() {
                       ? 'Expérience managériale (1 an)'
                       : formation.id === 'essentiel-ia'
                         ? 'Pratique numérique régulière'
-                        : 'Ouverte à tous';
+                        : formation.id === 'essentiel-agents-ia'
+                          ? 'Avoir déjà utilisé une IA'
+                          : 'Ouverte à tous';
                 return (
                   <motion.div
                     key={formation.id}
