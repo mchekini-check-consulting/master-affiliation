@@ -107,7 +107,7 @@ export const CONVENTION_DATA = {
     // Article 7 — appréciation des résultats
     appreciationResultats: [
       "Positionnement initial via test de positionnement et questionnaire d'analyse du besoin",
-      'Évaluation finale des acquis par QCM corrigé en séance et atelier fil rouge noté par le formateur',
+      'Évaluation finale des acquis par QCM corrigé en séance',
       'Évaluation à froid via questionnaire de satisfaction post-formation',
     ],
   },

@@ -20,7 +20,7 @@ function archiveCertificatePdf(auth, certificate) {
 
 // Formations évaluées uniquement par QCM : pas de partie « mise en pratique »
 // sur le certificat (noté sur 20, seuil 60 % = 12).
-const QCM_ONLY_FORMATIONS = ['essentiel-ia'];
+const QCM_ONLY_FORMATIONS = ['essentiel-ia', 'essentiel-agents-ia'];
 
 // Formulaire d'émission (dates de session + durée) pour une demande validée.
 function IssueForm({ auth, registration, onClose, onIssued }) {

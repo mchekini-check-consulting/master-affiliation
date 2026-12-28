@@ -5,10 +5,10 @@ import java.util.List;
 /**
  * Contenu de l'évaluation finale « L'essentiel des agents IA : concevoir,
  * sécuriser et déployer son premier agent » (V1.0 du 15/11/2026). QCM /10,
- * chaque objectif opérationnel est couvert par au moins une question ; la
- * partie pratique (atelier fil rouge : agent conçu, sécurisé, testé et
- * monitoré, /10) est notée par le formateur. Les bonnes réponses vivent
- * uniquement ici, côté serveur.
+ * seule évaluation notée (formation dans QCM_ONLY_FORMATIONS côté admin) ;
+ * chaque objectif opérationnel est couvert par au moins une question,
+ * l'atelier fil rouge restant un suivi formatif sans notation. Les bonnes
+ * réponses vivent uniquement ici, côté serveur.
  */
 public final class FinalEvaluationEssentielAgentsIaCatalog {
 
