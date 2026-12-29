@@ -78,6 +78,7 @@ const SECTIONS = [
       { title: 'Programme de formation', file: `${BASE}/Programme_Essentiel_Agents_IA_V1.0.pdf`, icon: GraduationCap },
       { title: 'Déroulé pédagogique', file: `${BASE}/Deroule_pedagogique_Essentiel_Agents_IA_V1.0.pdf`, icon: LayoutList },
       { title: 'Support de cours', file: `${BASE}/Support_de_cours_Essentiel_Agents_IA_V1.0.pdf`, icon: FileText },
+      { title: "Support de cours « L'IA, des fondamentaux à la production »", file: `${BASE}/Support_de_cours_IA_Fondamentaux_Production_V1.0.pptx`, icon: FileText },
       { title: 'Test de positionnement', file: `${BASE}/Test_positionnement_Essentiel_Agents_IA.pdf`, icon: SearchCheck },
       { title: 'Évaluation finale (QCM)', file: `${BASE}/Evaluation_finale_QCM_Essentiel_Agents_IA.pdf`, icon: ClipboardCheck },
       { title: 'Tableau croisé objectifs / contenus / évaluations', file: `${BASE}/Tableau_croise_Essentiel_Agents_IA_V1.0.pdf`, icon: ClipboardList },

@@ -619,7 +619,7 @@ export const formations = [
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Avant :</strong> questionnaire d'analyse du besoin et des attentes ; test de positionnement (état des lieux, non éliminatoire).</li>
             <li><strong>Pendant :</strong> atelier fil rouge corrigé en séance, émargement par demi-journée et rapport de connexion Google Meet.</li>
-            <li><strong>En fin de formation :</strong> évaluation finale des acquis lors de la dernière heure (QCM /10 corrigé en séance, seuil indicatif 60 %), questionnaires de satisfaction à chaud puis à froid, attestation de fin de formation.</li>
+            <li><strong>En fin de formation :</strong> évaluation finale des acquis lors de la dernière heure (QCM de 10 questions corrigé en séance, seuil indicatif 60 %), questionnaires de satisfaction à chaud puis à froid, attestation de fin de formation.</li>
           </ul>
         ),
       },
@@ -1243,7 +1243,7 @@ const essentielAgentsIaQuizTexts = {
   selfLevelPdfLabel: 'Niveau déclaré en création d\'agents IA',
   knowledgeSection: 'Connaissances agents IA (facultatif)',
   purposeQuestion: 'Selon vous, à quoi sert un agent IA, et qu\'aimeriez-vous automatiser dans votre quotidien ?',
-  finalPracticalNote: 'Formation évaluée par QCM uniquement : la note est ramenée sur 20 et reportée sur '
+  finalPracticalNote: 'Formation évaluée par QCM uniquement (10 questions) : la note est ramenée sur 20 et reportée sur '
     + 'l\'attestation de fin de formation (seuil indicatif : 60 %). L\'atelier fil rouge est corrigé en séance (suivi formatif, non noté).',
 };
 

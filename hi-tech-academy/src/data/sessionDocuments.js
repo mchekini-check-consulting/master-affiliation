@@ -20,6 +20,18 @@ const SUPPORTS = {
   'management-processus-ia': `${Q}/Support_de_cours_Management_IA_V1.1.pdf`,
 };
 
+// Supports additionnels envoyés pendant la session, propres à une formation
+// (en plus du support principal ci-dessus).
+const EXTRA_SUPPORTS = {
+  'essentiel-agents-ia': [
+    {
+      key: 'SUPPORT_PRODUCTION',
+      label: 'Support de cours « L’IA, des fondamentaux à la production »',
+      url: `${Q}/Support_de_cours_IA_Fondamentaux_Production_V1.0.pptx`,
+    },
+  ],
+};
+
 /** La formation dispose-t-elle d'une version FSE de son programme ? */
 export function hasFseProgramme(formationId) {
   return Boolean(formations.find((f) => f.id === formationId)?.pdfFse);
@@ -58,6 +70,7 @@ export function sessionDocumentsFor(formationId, { fse = false } = {}) {
       group: 'Pendant la formation',
       docs: [
         { key: 'SUPPORT', label: 'Support de cours', url: SUPPORTS[formationId] ?? null },
+        ...(EXTRA_SUPPORTS[formationId] ?? []),
       ],
     },
   ];
