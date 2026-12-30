@@ -25,7 +25,8 @@ import java.util.UUID;
 @RequestMapping("/satisfaction")
 public class SatisfactionPublicController {
 
-    public record ContextView(String kind, String recipientName, String formationTitle, boolean submitted) {}
+    public record ContextView(String kind, String recipientName, String formationId, String formationTitle,
+            boolean submitted) {}
 
     public record SubmitRequest(@NotNull Map<String, Object> answers) {}
 
@@ -41,7 +42,7 @@ public class SatisfactionPublicController {
     @Transactional(readOnly = true)
     public ContextView context(@PathVariable UUID id) {
         SatisfactionResponse r = find(id);
-        return new ContextView(r.getKind(), r.getRecipientName(),
+        return new ContextView(r.getKind(), r.getRecipientName(), r.getRegistration().getFormationId(),
                 r.getRegistration().getFormationTitle(), r.getSubmittedAt() != null);
     }
 

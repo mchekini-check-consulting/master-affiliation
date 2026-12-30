@@ -105,6 +105,23 @@ export const SATISFACTION_KINDS = {
   },
 };
 
+// Questions retirées du questionnaire pour certaines formations : la trame
+// reste commune (documents Qualiopi de référence), seules les formations
+// listées ici masquent les questions indiquées sur la page de réponse.
+const EXCLUDED_BY_FORMATION = {
+  'essentiel-agents-ia': {
+    HOT_LEARNER: ['infos_autres_formations'],
+  },
+};
+
 export function getSatisfactionKind(kind) {
   return SATISFACTION_KINDS[kind] ?? null;
+}
+
+/** Questions d'un questionnaire, moins celles exclues pour la formation. */
+export function getSatisfactionQuestions(kind, formationId) {
+  const def = SATISFACTION_KINDS[kind];
+  if (!def) return [];
+  const excluded = EXCLUDED_BY_FORMATION[formationId]?.[kind] ?? [];
+  return def.questions.filter((q) => !excluded.includes(q.key));
 }

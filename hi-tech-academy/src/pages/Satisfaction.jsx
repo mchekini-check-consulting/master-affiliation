@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getSatisfactionContext, submitSatisfaction } from '@/api/backend';
-import { getSatisfactionKind } from '@/data/satisfactionData';
+import { getSatisfactionKind, getSatisfactionQuestions } from '@/data/satisfactionData';
 import PrimaryButton from '@/components/ui/primary-button';
 
 // Page publique de réponse aux questionnaires de satisfaction. Le lien emailé
@@ -92,10 +92,11 @@ export default function Satisfaction() {
   }, [responseId]);
 
   const kind = context ? getSatisfactionKind(context.kind) : null;
+  const questions = context ? getSatisfactionQuestions(context.kind, context.formation_id) : [];
 
   const submit = async (e) => {
     e.preventDefault();
-    const missing = kind.questions.filter((q) => {
+    const missing = questions.filter((q) => {
       if (q.optional) return false;
       const v = answers[q.key];
       return v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0);
@@ -161,7 +162,7 @@ export default function Satisfaction() {
         <p className="text-body-sm rounded-lg px-4 py-3" style={{ background: '#fdecec', color: '#a12626' }}>{error}</p>
       )}
 
-      {kind.questions.map((q) => (
+      {questions.map((q) => (
         <Question key={q.key} q={q} value={answers[q.key]} onChange={(v) => setAnswers((a) => ({ ...a, [q.key]: v }))} />
       ))}
 
