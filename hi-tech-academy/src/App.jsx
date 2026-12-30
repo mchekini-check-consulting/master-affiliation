@@ -29,6 +29,7 @@ import ApprenantQuestionnaire from './pages/ApprenantQuestionnaire';
 import TestPositionnement from './pages/TestPositionnement';
 import EvaluationFinale from './pages/EvaluationFinale';
 import Satisfaction from './pages/Satisfaction';
+import AutoEvaluationFormateur from './pages/AutoEvaluationFormateur';
 import Admin from './pages/Admin';
 // Add page imports here
 
@@ -74,6 +75,7 @@ const AuthenticatedApp = () => {
       <Route path="/inscription/demande/:requestId/test-positionnement" element={<TestPositionnement />} />
       <Route path="/inscription/demande/:requestId/evaluation-finale" element={<EvaluationFinale />} />
       <Route path="/satisfaction/:responseId" element={<Satisfaction />} />
+      <Route path="/auto-evaluation-formateur/:evaluationId" element={<AutoEvaluationFormateur />} />
       <Route path="/admin" element={<Admin />} />
       <Route path="/mentions-legales" element={<LegalNotices />} />
       <Route path="/politique-confidentialite" element={<PrivacyPolicy />} />

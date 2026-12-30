@@ -52,6 +52,9 @@ public class SecurityConfig {
                         // Questionnaires de satisfaction (lien emailé, jeton = UUID d'invitation)
                         .requestMatchers(HttpMethod.GET, "/satisfaction/*").permitAll()
                         .requestMatchers(HttpMethod.POST, "/satisfaction/*").permitAll()
+                        // Auto-évaluation du formateur (même mécanique de jeton)
+                        .requestMatchers(HttpMethod.GET, "/trainer-evaluation/*").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/trainer-evaluation/*").permitAll()
                         // Lead « livre IA offert » (fin des articles de blog)
                         .requestMatchers(HttpMethod.POST, "/leads/book").permitAll()
                         // Page Contact : message ou demande de rendez-vous

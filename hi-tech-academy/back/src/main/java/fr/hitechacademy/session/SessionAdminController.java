@@ -53,16 +53,19 @@ public class SessionAdminController {
     private final SatisfactionResponseRepository responses;
     private final DocumentDispatchRepository documents;
     private final RegistrationRepository registrations;
+    private final TrainerEvaluationRepository trainerEvaluations;
     private final MailService mailService;
     private final ObjectMapper mapper;
 
     public SessionAdminController(TrainingSessionRepository sessions, SatisfactionResponseRepository responses,
             DocumentDispatchRepository documents, RegistrationRepository registrations,
+            TrainerEvaluationRepository trainerEvaluations,
             MailService mailService, ObjectMapper mapper) {
         this.sessions = sessions;
         this.responses = responses;
         this.documents = documents;
         this.registrations = registrations;
+        this.trainerEvaluations = trainerEvaluations;
         this.mailService = mailService;
         this.mapper = mapper;
     }
@@ -260,9 +263,7 @@ public class SessionAdminController {
             String pdfBase64, String fileName,
             // Envoi groupé : plusieurs PDF dans un seul email, avec la liste
             // des intitulés pour le corps du message
-            List<AttachmentPayload> attachments, List<String> docLabels,
-            /** Envoi au formateur (auto-évaluation) au lieu des apprenants. */
-            Boolean toTrainer) {}
+            List<AttachmentPayload> attachments, List<String> docLabels) {}
 
     public record DocumentDispatchView(String docKey, UUID registrationId, UUID traineeId, Instant sentAt) {}
 
@@ -299,17 +300,6 @@ public class SessionAdminController {
         byte[] pdf = attached ? decodeAttachment(body.pdfBase64(), body.fileName()) : null;
         List<byte[]> bundle = bundled
                 ? body.attachments().stream().map(a -> decodeAttachment(a.pdfBase64(), a.fileName())).toList() : null;
-        if (Boolean.TRUE.equals(body.toTrainer())) {
-            // Auto-évaluation du formateur : email direct, sans trace par apprenant
-            if (pdf == null) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Fournissez le PDF à envoyer au formateur");
-            }
-            String fileName = body.fileName() != null && !body.fileName().isBlank()
-                    ? body.fileName() : body.docLabel() + ".pdf";
-            mailService.sendSessionDocumentAttachment(TRAINER_EMAIL, TRAINER_NAME, body.docLabel(),
-                    s.getFormationTitle(), pdf, fileName);
-            return documentDispatches(id);
-        }
         if (body.registrationId() != null) {
             RegistrationRequest r = registrations.findById(body.registrationId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Demande introuvable"));
@@ -357,6 +347,53 @@ public class SessionAdminController {
         } else {
             mailService.sendSessionDocument(p.email(), p.name(), body.docLabel(), r.getFormationTitle(), body.docUrl());
         }
+    }
+
+    // --- Auto-évaluation du formateur -------------------------------------
+
+    public record TrainerEvaluationView(UUID id, String recipientName, String recipientEmail,
+            Instant invitedAt, Instant submittedAt, Map<String, Object> answers) {}
+
+    /** État de l'auto-évaluation du formateur pour la session (null si jamais envoyée). */
+    @GetMapping("/sessions/{id}/trainer-evaluation")
+    @Transactional(readOnly = true)
+    public TrainerEvaluationView trainerEvaluation(@PathVariable UUID id) {
+        find(id);
+        return trainerEvaluations.findBySessionId(id).map(this::trainerView).orElse(null);
+    }
+
+    /**
+     * Envoie (ou renvoie) au formateur référent l'invitation à remplir son
+     * auto-évaluation de la session : une seule ligne par session, l'UUID sert
+     * de jeton dans le lien public, les réponses sont conservées comme pour
+     * les questionnaires de satisfaction.
+     */
+    @PostMapping("/sessions/{id}/trainer-evaluation/send")
+    @Transactional
+    public TrainerEvaluationView sendTrainerEvaluation(@PathVariable UUID id) {
+        TrainingSession s = find(id);
+        requireStarted(s);
+        TrainerEvaluation e = trainerEvaluations.findBySessionId(id).orElseGet(() -> {
+            TrainerEvaluation x = new TrainerEvaluation();
+            x.setSession(s);
+            return x;
+        });
+        if (e.getSubmittedAt() != null) {
+            return trainerView(e); // déjà répondu : pas de renvoi
+        }
+        e.setRecipientEmail(TRAINER_EMAIL);
+        e.setRecipientName(TRAINER_NAME);
+        e.setInvitedAt(Instant.now());
+        TrainerEvaluation saved = trainerEvaluations.save(e);
+        mailService.sendSatisfactionInvitation(TRAINER_EMAIL, TRAINER_NAME,
+                "Auto-évaluation de la formation par le formateur", s.getFormationTitle(),
+                "/auto-evaluation-formateur/" + saved.getId());
+        return trainerView(saved);
+    }
+
+    private TrainerEvaluationView trainerView(TrainerEvaluation e) {
+        return new TrainerEvaluationView(e.getId(), e.getRecipientName(), e.getRecipientEmail(),
+                e.getInvitedAt(), e.getSubmittedAt(), parseAnswers(e.getAnswers()));
     }
 
     // --- Plomberie -------------------------------------------------------
