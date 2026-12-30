@@ -73,5 +73,13 @@ export function sessionDocumentsFor(formationId, { fse = false } = {}) {
         ...(EXTRA_SUPPORTS[formationId] ?? []),
       ],
     },
+    {
+      group: 'Formateur',
+      docs: [
+        // Envoyé au formateur (pas aux apprenants) : auto-évaluation remplie
+        // après la session, dans le cadre du suivi qualité Qualiopi.
+        { key: 'AUTO_EVAL_FORMATEUR', label: "Formulaire d'auto-évaluation du formateur", url: `${Q}/Auto_evaluation_formateur.pdf`, trainer: true },
+      ],
+    },
   ];
 }

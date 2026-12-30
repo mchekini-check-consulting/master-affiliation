@@ -40,6 +40,10 @@ import java.util.UUID;
 @RequestMapping("/admin")
 public class SessionAdminController {
 
+    /** Formateur référent : destinataire de l'auto-évaluation du formateur. */
+    private static final String TRAINER_NAME = "Mahdi CHEKINI";
+    private static final String TRAINER_EMAIL = "contact@hi-techacademy.fr";
+
     public static final Map<String, String> KIND_LABELS = Map.of(
             "HOT_LEARNER", "Satisfaction à chaud de l'apprenant",
             "CLIENT", "Satisfaction du client suite à la formation",
@@ -256,7 +260,9 @@ public class SessionAdminController {
             String pdfBase64, String fileName,
             // Envoi groupé : plusieurs PDF dans un seul email, avec la liste
             // des intitulés pour le corps du message
-            List<AttachmentPayload> attachments, List<String> docLabels) {}
+            List<AttachmentPayload> attachments, List<String> docLabels,
+            /** Envoi au formateur (auto-évaluation) au lieu des apprenants. */
+            Boolean toTrainer) {}
 
     public record DocumentDispatchView(String docKey, UUID registrationId, UUID traineeId, Instant sentAt) {}
 
@@ -293,6 +299,17 @@ public class SessionAdminController {
         byte[] pdf = attached ? decodeAttachment(body.pdfBase64(), body.fileName()) : null;
         List<byte[]> bundle = bundled
                 ? body.attachments().stream().map(a -> decodeAttachment(a.pdfBase64(), a.fileName())).toList() : null;
+        if (Boolean.TRUE.equals(body.toTrainer())) {
+            // Auto-évaluation du formateur : email direct, sans trace par apprenant
+            if (pdf == null) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Fournissez le PDF à envoyer au formateur");
+            }
+            String fileName = body.fileName() != null && !body.fileName().isBlank()
+                    ? body.fileName() : body.docLabel() + ".pdf";
+            mailService.sendSessionDocumentAttachment(TRAINER_EMAIL, TRAINER_NAME, body.docLabel(),
+                    s.getFormationTitle(), pdf, fileName);
+            return documentDispatches(id);
+        }
         if (body.registrationId() != null) {
             RegistrationRequest r = registrations.findById(body.registrationId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Demande introuvable"));

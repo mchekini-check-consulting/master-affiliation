@@ -12,6 +12,7 @@ import {
   adminSendSatisfaction,
   adminSendSatisfactionAll,
   adminSendSessionDocument,
+  adminSendSessionDocumentToTrainer,
   adminSendTraineeFinalEvaluation,
   adminSessionDocumentDispatches,
   adminSessionRecipients,
@@ -21,7 +22,7 @@ import {
 } from '@/api/backend';
 import { convocationFileName, convocationPdfBase64 } from '@/lib/convocationPdf';
 import { formations } from '@/data/formations';
-import { SATISFACTION_KINDS } from '@/data/satisfactionData';
+import { SATISFACTION_KINDS, getSatisfactionQuestions } from '@/data/satisfactionData';
 import { hasFseProgramme, sessionDocumentsFor } from '@/data/sessionDocuments';
 import { FinalEvaluationModal } from '@/pages/admin/RequestsView';
 import SatisfactionResponseModal from '@/pages/admin/SatisfactionResponseModal';
@@ -109,6 +110,8 @@ function DocumentsPanel({ auth, session, onError }) {
   const [busy, setBusy] = useState(null);
   // Version du programme jointe au lot : normale ou FSE (emblème UE)
   const [fseProgramme, setFseProgramme] = useState(false);
+  // Documents envoyés au formateur (pas de trace serveur par apprenant)
+  const [trainerSent, setTrainerSent] = useState(() => new Set());
 
   const load = useCallback(() => {
     Promise.all([adminSessionRecipients(auth, session.id), adminSessionDocumentDispatches(auth, session.id)])
@@ -140,6 +143,24 @@ function DocumentsPanel({ auth, session, onError }) {
     if (doc.generated) return detailsMissing ? 'Renseignez les horaires et le lien Meet de la session' : undefined;
     if (doc.bundle) return doc.bundle.some((b) => !b.url) ? 'Un document du lot est absent du projet' : undefined;
     return doc.url ? undefined : 'Document absent du projet';
+  };
+
+  // Envoi au formateur : le PDF part en pièce jointe vers l'adresse du
+  // formateur (routée côté back), sans trace par apprenant.
+  const sendTrainer = async (doc) => {
+    const key = `${doc.key}:trainer`;
+    setBusy(key);
+    try {
+      const response = await fetch(doc.url);
+      if (!response.ok) throw new Error(`Document introuvable : ${doc.url}`);
+      const pdfBase64 = toBase64(await response.arrayBuffer());
+      await adminSendSessionDocumentToTrainer(auth, session.id, doc, pdfBase64, doc.url.split('/').pop());
+      setTrainerSent((prev) => new Set(prev).add(doc.key));
+    } catch (e) {
+      onError(e.message);
+    } finally {
+      setBusy(null);
+    }
   };
 
   const send = async (doc, l) => {
@@ -209,7 +230,30 @@ function DocumentsPanel({ auth, session, onError }) {
             Documents — {group}
           </p>
           <div className="space-y-4">
-            {docs.map((doc) => (
+            {docs.map((doc) => (doc.trainer ? (
+              <div key={doc.key} className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm font-bold" style={{ color: '#001a4a', ...headingFont }}>
+                  {doc.url ? (
+                    <a href={doc.url} target="_blank" rel="noopener noreferrer" className="underline">{doc.label}</a>
+                  ) : doc.label}
+                  <span className="block font-normal text-xs mt-0.5" style={{ color: '#6b7a9b', ...bodyFont }}>
+                    Envoyé au formateur, à remplir après la session (suivi qualité)
+                  </span>
+                </p>
+                <span className="inline-flex items-center gap-3">
+                  {trainerSent.has(doc.key) && <Badge tone="success">Envoyé</Badge>}
+                  <button
+                    type="button"
+                    disabled={!doc.url || busy === `${doc.key}:trainer`}
+                    onClick={() => sendTrainer(doc)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold disabled:opacity-40"
+                    style={{ background: '#005064', color: 'white', ...headingFont }}>
+                    <Send className="w-3.5 h-3.5" />
+                    {busy === `${doc.key}:trainer` ? 'Envoi…' : trainerSent.has(doc.key) ? 'Renvoyer au formateur' : 'Envoyer au formateur'}
+                  </button>
+                </span>
+              </div>
+            ) : (
               <div key={doc.key}>
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
                   <p className="text-sm font-bold" style={{ color: '#001a4a', ...headingFont }}>
@@ -268,7 +312,7 @@ function DocumentsPanel({ auth, session, onError }) {
                   })}
                 </div>
               </div>
-            ))}
+            )))}
           </div>
         </div>
       ))}
@@ -610,8 +654,8 @@ function RecipientsPanel({ auth, session, onError }) {
               {SATISFACTION_KINDS[previewKind].intro}
             </p>
           </SurveySection>
-          <SurveySection title={`${SATISFACTION_KINDS[previewKind].questions.length} questions`}>
-            {SATISFACTION_KINDS[previewKind].questions.map((q, i) => (
+          <SurveySection title={`${getSatisfactionQuestions(previewKind, session.formation_id).length} questions`}>
+            {getSatisfactionQuestions(previewKind, session.formation_id).map((q, i) => (
               <div key={q.key} className="rounded-2xl px-5 py-4" style={{ background: '#f7f9fd', border: '1px solid #e0e8f4' }}>
                 <p className="text-sm font-semibold" style={{ color: '#001a4a', ...headingFont }}>
                   {i + 1}. {q.label}

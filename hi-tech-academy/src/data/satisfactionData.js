@@ -110,7 +110,7 @@ export const SATISFACTION_KINDS = {
 // listées ici masquent les questions indiquées sur la page de réponse.
 const EXCLUDED_BY_FORMATION = {
   'essentiel-agents-ia': {
-    HOT_LEARNER: ['infos_autres_formations'],
+    HOT_LEARNER: ['infos_autres_formations', 'citation'],
   },
 };
 

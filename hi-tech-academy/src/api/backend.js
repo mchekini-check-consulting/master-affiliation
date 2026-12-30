@@ -275,6 +275,18 @@ export function adminSendSessionDocument(auth, sessionId, doc, registrationId, t
   });
 }
 
+// Envoi d'un document au formateur (auto-évaluation) : pas de trace par
+// apprenant, le back route vers l'adresse du formateur.
+export function adminSendSessionDocumentToTrainer(auth, sessionId, doc, pdfBase64, fileName) {
+  return request(`/admin/sessions/${sessionId}/send-document`, {
+    method: 'POST', auth,
+    body: {
+      doc_key: doc.key, doc_label: doc.label, doc_url: doc.url || null,
+      to_trainer: true, pdf_base64: pdfBase64 || null, file_name: fileName || null,
+    },
+  });
+}
+
 export function adminGetSatisfactionResponse(auth, responseId) {
   return request(`/admin/satisfaction/${responseId}`, { auth });
 }
